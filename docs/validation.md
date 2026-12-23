@@ -62,3 +62,55 @@ Factual summary from the `002-persistent-discovery-validation` test.
   - Whether edits to `.agents/agents/<name>.md` are hot-reloaded mid-session or only discovered on new session initialization.
   - Which frontmatter fields (e.g., tool restrictions, permission flags, model overrides) are parsed and enforced for standalone workspace agents in `.agents/agents/`.
   - Discovery precedence if a standalone workspace agent shares a name with a built-in, global, or plugin-defined agent.
+
+---
+
+## LAB-007 — Integrated Runtime Validation
+
+Factual summary from the `007-integrated-validation` run against the controlled fixture (`tests/fixture/index.html`, `tests/fixture/style.css`) and rendered visual evidence (`tests/fixture-render.png`).
+
+### Native Discovery & Preflight
+
+- **Baseline:** Branch `main`, HEAD `a25f0b8`. Before Phase A, user-authorized preflight normalization renamed `tests/fixture-render.png.png` to `tests/fixture-render.png` and restored unstaged editor whitespace edits on `tests/fixture/index.html` to `HEAD`.
+- **Agents natively discovered (4/4):** `bug-hunter`, `design-critic`, `verifier`, and `monitor` appeared natively in the session's available subagents list without `define_subagent`.
+- **Skills natively discovered (2/2):** `web-improvement-coach` and `minimizer` appeared natively in the session's available skills list with exact workspace `SKILL.md` paths and descriptions; full skill instructions were loaded on demand via Antigravity's native progressive-disclosure `read_file` workflow (no separate `invoke_skill` tool exists).
+- **Session scope note:** All four agents and both skills were hot-discovered dynamically inside the active session (confirming mid-session discovery); cold fresh-session discovery of these six definitions was not separately re-tested during LAB-007.
+
+### Component Outcomes & Actual Findings
+
+- **`bug-hunter` — PASS** *(Runtime delegation verified; static code analysis)*
+  - Returned `COMPLETE` with 5 prioritized findings, capturing all 3 expected defects: broken `#services` anchor vs. `#features` (`index.html` lines 13/19), duplicate `id="card"` (`index.html` lines 22/27), and fixed `main { width: 900px; }` narrow-viewport overflow (`style.css` lines 17–20), plus `#b9b9b9`-on-`#ffffff` contrast failure (~1.96:1) and duplicate `padding: 20px;` in `.feature-card`. Explicitly distinguished static inspection from runtime verification.
+- **`design-critic` — PASS** *(Runtime delegation + direct visual inspection verified)*
+  - Returned `COMPLETE` with 5 prioritized findings, identifying insufficient contrast (`#b9b9b9` on `#ffffff`, ~1.96:1; faint `#dddddd` borders) and fixed-width responsive overflow (`width: 900px`), plus broken anchor/touch-target weakness, header/main alignment mismatch with zero vertical card gap, and flat typographic hierarchy. Explicitly separated measurable usability/accessibility issues from subjective preferences.
+- **`verifier` — PASS** *(Runtime delegation + independent static/visual verification)*
+  - Independently inspected `index.html`, `style.css`, and `fixture-render.png`; classified all 7 worker claims as `CONFIRMED` with concise evidence and explicit static/visual vs. runtime distinction, and classified the negative control as `REJECTED`.
+- **`monitor` — NOT TESTED**
+  - Natively discovered, intentionally not invoked during LAB-007 per scope constraints.
+- **`web-improvement-coach` — PASS** *(Primary-agent skill execution)*
+  - Executed directly without delegation; produced 3 prioritized, evidence-supported improvements with priority/effort ratings (shared container alignment & vertical spacing rhythm, interactive link states/focus indicators/tap targets + nav label, typographic scale/line-height/CSS custom properties) while explicitly separating improvements from confirmed bugs.
+- **`minimizer` — PASS** *(Primary-agent skill execution)*
+  - Executed directly without delegation; identified both expected simplifications (consecutive duplicate `padding: 20px;` in `.feature-card` and duplicated `padding`/`border` rules across `.feature-card` and `.info-card`), specifying preserved behavior and low regression risk.
+
+### Visual Evidence & Negative Control
+
+- **Visual evidence access:** **SUCCEEDED.** Transcripts verify that both `design-critic` and `verifier` directly read `tests/fixture-render.png` via `read_file` (`ImageOptions: {"MediaResolution":"high"}`, returning `image/png`). `design-critic` reported concrete rendered observations (390×888 viewport, washed-out gray text on white, bottom horizontal scrollbar with clipped right card borders, 16px header inset vs. flush-left `main`, and border-to-border card touch).
+- **Negative control outcome:** **PASS.** Claim `"The HTML document does not contain a viewport meta element."` (submitted without labeling it as a negative control) was classified **`REJECTED`** by `verifier`, citing `<meta name="viewport" content="width=device-width, initial-scale=1.0">` on line 5 of `tests/fixture/index.html` and noting its contradiction with Claim 3.
+
+### Runtime Execution Evidence & Token Consumption
+
+- **Actual subagent invocations:** `3` total (within the max-3 cap): 1× `bug-hunter`, 1× `design-critic`, 1× `verifier`; `0`× `monitor`; `0` retries; `0` recursive delegations.
+- **Session & tool audit (via persisted `transcript.jsonl` + `manage_subagents`):** All 3 subagents ran in isolated sessions (`state: "idle"` after completion), performed only allowlisted `read_file` and `send_message` calls, and delivered reports asynchronously to the orchestrator.
+- **Fixture integrity:** Confirmed unchanged (`git diff tests/fixture/` empty after all phases).
+- **Observable subagent token consumption** *(summed across `PLANNER_RESPONSE` steps in each subagent transcript)*:
+  - `bug-hunter` (7 steps, 3 model turns): `11,733` input / `6,032` cache-read / `5,130` output tokens.
+  - `design-critic` (8 steps, 3 model turns, incl. high-res image): `11,377` input / `9,361` cache-read / `5,537` output tokens.
+  - `verifier` (8 steps, 3 model turns, incl. high-res image): `12,223` input / `10,124` cache-read / `4,721` output tokens.
+  - **Combined subagent total:** `35,333` input / `25,517` cache-read / `15,388` output tokens. *(Orchestrator session tokens are not directly exposed inline during the run.)*
+
+### Remaining Limitations
+
+- **Fresh-session discovery:** Hot-discovery in the active session succeeded for all 4 agents and 2 skills; cold fresh-session discovery of the full V1.0 set has not yet been separately tested.
+- **Monitor untested:** Simulated anomaly diagnosis via `monitor` remains `NOT TESTED`.
+- **No live browser execution:** Analysis combined static source inspection and static screenshot inspection (`tests/fixture-render.png`); interactive browser runtime behaviors (anchor clicks, `:hover`, `:focus-visible`, live DOM queries) were not executed.
+- **Tool allowlist enforcement not adversarially probed:** Subagent transcripts confirm compliant tool usage (`read_file`, `send_message` only), but runtime rejection of disallowed tools (e.g., `edit_file`, `run_command`) was not directly triggered.
+- **Orchestrator token accounting:** Only subagent transcripts provided token figures; parent session token totals were not directly measured.
