@@ -1,0 +1,31 @@
+body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #b9b9b9;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 16px;
+}
+
+nav a {
+    color: #b9b9b9;
+    margin-right: 12px;
+}
+
+main {
+    width: 900px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    padding: 20px;
+    padding: 20px;
+    border: 1px solid #dddddd;
+}
+
+.info-card {
+    padding: 20px;
+    border: 1px solid #dddddd;
+}
