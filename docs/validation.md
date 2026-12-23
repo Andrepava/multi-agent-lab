@@ -148,3 +148,30 @@ Factual summary from the `008-monitor-validation` test of the persistent `monito
 - **Simulated diagnosis vs. autonomous background monitoring:** LAB-008 verified one-shot, orchestrator-invoked diagnostic reasoning from supplied evidence on a simulated anomaly. `monitor` is intentionally **not** an autonomous background watcher, continuous poller, or self-healing controller.
 - **Cold fresh-session discovery:** Active-session discovery of all 4 agents and 2 skills was observed, but cold fresh-session discovery of the complete V1.0 set was not separately tested.
 - **No live anomaly or adversarial tool test:** No real agent was stalled or failed, and runtime rejection of disallowed tools (e.g., `read_file`, `manage_subagents`) was not adversarially probed.
+
+
+---
+
+## LAB-009 — Fresh-Session Discovery & Final V1.0 Closure Review
+
+Factual summary from `009-closure` documentation completion and final local validation.
+
+### Preflight & Fresh-Session Native Discovery
+
+- **Baseline:** Branch `main`, HEAD `4d5aa30`, clean working tree prior to documentation edits.
+- **Fresh-session discovery status:** **VERIFIED (PASS)** in a newly opened cold session (initial conversation turn, with zero subagent invocations, zero `define_subagent` calls, and zero skill executions).
+- **Agents natively discovered (4/4):** `bug-hunter`, `design-critic`, `monitor`, and `verifier` were automatically registered in the new session's available subagents list.
+- **Skills natively discovered (2/2):** `minimizer` and `web-improvement-coach` were automatically registered in the new session's available skills list.
+- **Execution boundaries observed:** `0` subagent invocations, `0` skill executions, `0` operational configuration changes, `0` remote operations.
+
+### Final V1.0 Review Summary
+
+- **Approved deliverables:** All V1.0 deliverables are present (`README.md`, `AGENTS.md`, `docs/orchestration.md`, `docs/test-plan.md`, `docs/validation.md`, `docs/prompts/000`–`009`, `.agents/agents/`, `.agents/skills/`, `tests/fixture/index.html`, `tests/fixture/style.css`, and `tests/fixture-render.png`).
+- **Component inventory:** Exactly 4 persistent subagents (`bug-hunter.md`, `design-critic.md`, `monitor.md`, `verifier.md`) and 2 skills (`minimizer/SKILL.md`, `web-improvement-coach/SKILL.md`) exist under `.agents/`.
+- **Validation coverage:** Every V1.0 component has recorded passing validation results (`bug-hunter`, `design-critic`, `verifier`, `web-improvement-coach`, and `minimizer` in LAB-007; `monitor` simulated communication anomaly in LAB-008; cold fresh-session discovery of all 6 definitions in LAB-009).
+- **README accuracy:** `README.md` claims align with recorded validation outcomes, operational governance, and documented limitations.
+- **Fixture integrity:** `tests/fixture/index.html` and `tests/fixture/style.css` remain unmodified and retain all intentional defects and redundancy targets (broken `#services` anchor vs. `#features`, duplicate `id="card"`, fixed `900px` `main` width, `#b9b9b9`-on-`#ffffff` low contrast, duplicate `padding: 20px;` in `.feature-card`, duplicated card rules across `.feature-card`/`.info-card`, and viewport `<meta>` tag for the negative control).
+- **Privacy & content hygiene:** Tracked text files were scanned and contain no secrets, credentials, private absolute paths, raw agent transcripts, or unintended personal information.
+- **Screenshot hygiene:** Visual inspection and PNG chunk inspection (`IHDR`, `sRGB`, `gAMA`, `pHYs`, `IDAT`, `IEND`) confirmed `tests/fixture-render.png` contains no unintended personal information and no text metadata chunks (only the rendered fixture and generic DevTools responsive viewport toolbar).
+- **Workspace cleanliness:** No unexpected files, ignored build outputs, or external dependencies exist.
+- **Closure outcome:** **PASS — Multi-Agent Lab V1.0 locally verified and ready for closure.**
