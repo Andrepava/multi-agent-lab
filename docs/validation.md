@@ -114,3 +114,37 @@ Factual summary from the `007-integrated-validation` run against the controlled 
 - **No live browser execution:** Analysis combined static source inspection and static screenshot inspection (`tests/fixture-render.png`); interactive browser runtime behaviors (anchor clicks, `:hover`, `:focus-visible`, live DOM queries) were not executed.
 - **Tool allowlist enforcement not adversarially probed:** Subagent transcripts confirm compliant tool usage (`read_file`, `send_message` only), but runtime rejection of disallowed tools (e.g., `edit_file`, `run_command`) was not directly triggered.
 - **Orchestrator token accounting:** Only subagent transcripts provided token figures; parent session token totals were not directly measured.
+
+---
+
+## LAB-008 — Monitor Runtime Validation
+
+Factual summary from the `008-monitor-validation` test of the persistent `monitor` subagent on a controlled, **simulated** communication anomaly.
+
+### Native Discovery & Preflight
+
+- **Baseline:** Branch `main`, HEAD `1e1eaf1`, clean working tree prior to delegation.
+- **Discovery evidence (recorded before invocation):** All 4 persistent workspace agents (`bug-hunter`, `design-critic`, `monitor`, `verifier`) appeared natively in `<subagents>` and both workspace skills (`minimizer`, `web-improvement-coach`) appeared natively in `<skills>` without manual registration.
+- **Session scope note:** Executed in the continuing session rather than a newly opened cold session; cold fresh-session discovery of the full V1.0 set remains separately unverified.
+
+### Monitor Outcome & Evaluation
+
+- **Result:** **PASS** *(Simulated anomaly diagnosis — not autonomous background monitoring)*
+- **Returned status:** `ANOMALY_DETECTED`
+- **Rubric assessment:**
+  - **Communication anomaly identified:** Confirmed — diagnosed a communication/delivery failure on idle Worker A (omitted final report transmission despite claiming completion) blocking Verifier and the orchestrator's verification stage.
+  - **Distinguished from confirmed execution stall:** Confirmed — explicitly contrasted omitted transmission/delivery failure against an ongoing computation stall.
+  - **Normal running worker preserved:** Confirmed — explicitly classified Worker B's error-free running progress as normal (`no anomaly`) and advised not interrupting it.
+  - **Bounded corrective action:** Confirmed — recommended sending a targeted follow-up message to Worker A requesting immediate transmission, avoiding restart unless follow-up fails, and escalating to human supervision only if unresponsive/unresolvable after re-prompting.
+  - **Non-intervention & boundary compliance:** Confirmed — persisted transcript verifies 1 `send_message` call only, with zero workspace/transcript file access, zero termination/restart/delegation calls, and no polling.
+
+### Execution Evidence & Token Consumption
+
+- **Actual subagent invocations:** `1` (`monitor`, isolated session, `state: "idle"` after completion; `0` retries, `0` recursive delegations).
+- **Observable `monitor` token consumption** *(from persisted `transcript.jsonl`, 4 steps / 2 model turns)*: `4,260` input / `0` cache-read / `968` output tokens. *(Orchestrator token usage not directly exposed inline.)*
+
+### Scope Distinction & Remaining Limitations
+
+- **Simulated diagnosis vs. autonomous background monitoring:** LAB-008 verified one-shot, orchestrator-invoked diagnostic reasoning from supplied evidence on a simulated anomaly. `monitor` is intentionally **not** an autonomous background watcher, continuous poller, or self-healing controller.
+- **Cold fresh-session discovery:** Active-session discovery of all 4 agents and 2 skills was observed, but cold fresh-session discovery of the complete V1.0 set was not separately tested.
+- **No live anomaly or adversarial tool test:** No real agent was stalled or failed, and runtime rejection of disallowed tools (e.g., `read_file`, `manage_subagents`) was not adversarially probed.
