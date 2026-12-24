@@ -2,7 +2,7 @@
 
 A lightweight, reusable multi-agent laboratory developed as an educational exercise for the Boolean AI Web Developer course.
 
-> **Release Status:** V1.0 is locally verified (Antigravity IDE). V1.1 has completed integrated runtime validation in interactive Antigravity CLI (LAB-015), internal and independent static reviews (LAB-016 / LAB-016R), static lightweight distribution verification (LAB-017A), a bounded single-worker portability smoke test in an independent workspace on the same host (LAB-017B), and final local release closure (LAB-018). V1.1 is **locally complete and ready for user-controlled publication** (no GitHub Release has been published yet).
+> **Release Status:** V1.0 is locally verified (Antigravity IDE). V1.1 has completed integrated runtime validation in interactive Antigravity CLI (LAB-015), internal and independent static reviews (LAB-016 / LAB-016R), static lightweight distribution verification (LAB-017A), a bounded single-worker portability smoke test in an independent workspace on the same host (LAB-017B), and final local release closure (LAB-018). V1.1 is complete and published as [v1.1.0](https://github.com/Andrepava/multi-agent-lab/releases/tag/v1.1.0).
 
 ## Project Overview
 
