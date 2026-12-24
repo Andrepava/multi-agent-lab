@@ -245,5 +245,31 @@ Factual record of observed CLI test results after LAB-011R1 and the static-only 
 - **Static validation result:** **PASS (static only)** — YAML frontmatter and preserved instruction body verified in `.agents/agents/lab-orchestrator.md`; prompt archived in `docs/prompts/011R2-orchestrator-tools.md`; all V1.0 subagents, skills, governance rules, orchestration protocol, and test fixture remain unmodified.
 - **Execution boundaries observed:** `0` agent invocations, `0` skill associations, `0` global settings changes, `0` external dependencies, and `0` remote Git operations.
 
+---
+
+## LAB-012B — Explicit Skill Association Experiment
+
+Factual record of observed CLI runtime results for Configuration A (no explicit skill association) and static setup of Configuration B (`012-skill-association-experiment`) on branch `feat/v1.1` (from HEAD `6de350d`).
+
+### Observed Runtime Results (Configuration A)
+
+- **Orchestrator selection & delegation:** CLI `1.6.4` successfully selected `lab-orchestrator` and delegated one task to `design-critic` using `invoke_subagent`.
+- **Model inheritance:** The worker ran with `Model: inherit` from the Gemini Neon High primary agent.
+- **Skill availability (Configuration A):** Without an explicit skill association, `design-critic` returned `NOT_AVAILABLE`.
+- **Worker output:** Design Critic produced its ordinary five-finding source-based assessment without applying the skill-specific procedure.
+- **Execution boundaries observed during runtime test:** No additional agents were invoked and no fixture files were modified.
+
+### Configuration B Setup (Static Only)
+
+- **Change applied:** Added only the frontmatter `skills` entry (`../skills/web-improvement-coach`) to `.agents/agents/design-critic.md`, preserving every other agent instruction, tool allowlist, skill definition, governance document, and fixture.
+- **Path verification:** Confirmed `../skills/web-improvement-coach` from `.agents/agents/` resolves to `.agents/skills/web-improvement-coach` (containing `SKILL.md`).
+- **Runtime status:** Configuration B remains **untested**.
+
+### Static Validation & Boundaries
+
+- **Static validation result:** **PASS (static only)** — YAML frontmatter, preserved instruction body, and resolved skill directory path verified for `.agents/agents/design-critic.md`; prompt archived in `docs/prompts/012-skill-association-experiment.md`; all other agents, skills, governance docs, and fixture files remain unmodified.
+- **Execution boundaries observed:** `0` agent invocations, `0` skill invocations, `0` permission expansions, `0` external dependencies, `0` global settings changes, and `0` remote Git operations.
+
+
 
 
