@@ -353,9 +353,39 @@ Factual record of the Configuration D runtime outcome, consolidated 2×2 experim
 - **Tool enforcement unverified adversarially:** Although no write, edit, command, or delegation tools appeared in `design-critic`'s recovered tool declarations across A–D (and only `read_file` and `send_message` were called), four auxiliary runtime/MCP tools (`manage_task`, `call_mcp_tool`, `list_resources`, `read_resource`) appeared in active declarations under both `excludeDefaultComponents: true` and `false`, and runtime permission rejection was not adversarially tested.
 - **Additional scope boundaries:** Source-only analysis (no rendered visual evidence), no Verifier execution, `cache_write_tokens` unavailable (`NOT_AVAILABLE`), non-equivalence of token counters to billing/quota consumption, and untested parity across IDE vs. CLI or non-interactive (`print`) modes.
 
+---
 
+## LAB-014 — Configuration Selection and Documentation Alignment (Static Validation)
 
+Factual configuration-alignment and static-validation summary from `014-configuration-selection` on branch `feat/v1.1`. No runtime tests, subagent invocations, or skill executions were performed during this task.
 
+### Starting Baseline & User-Approved Decision
 
+- **Starting repository baseline:** Branch `feat/v1.1`, HEAD `f2ef3b9`, clean working tree; operational `.agents/agents/design-critic.md` matched Configuration D (`excludeDefaultComponents: false`, no explicit `skills` frontmatter entry).
+- **User-approved configuration decision:** Selected **Configuration C** (`excludeDefaultComponents: false` with explicit `skills: [../skills/web-improvement-coach]`) as the intended Multi-Agent Lab V1.1 default configuration, following the original instructor suggestion as an architectural and configuration preference rather than an experimentally demonstrated efficiency advantage or superiority claim over Configuration D.
+- **Preserved alternative:** **Configuration D** remains a documented, reversible alternative in the operational documentation; the choice between Configuration C and Configuration D belongs to the user.
+- **Scope boundary:** No additional agents or agent-skill associations were introduced (`minimizer` remains an independent reusable skill under the existing orchestration policy; `lab-orchestrator`, `bug-hunter`, `verifier`, `monitor`, both skill definitions, and all test fixtures remain unchanged).
 
+### Operational Configuration Change & Historical Parity
 
+- **File modified:** `.agents/agents/design-critic.md` (frontmatter only).
+- **Exact change:** Restored:
+  ```yaml
+  skills:
+    - ../skills/web-improvement-coach
+  ```
+- **Preserved elements:** `excludeDefaultComponents: false`, `name`, `description`, `mainAgent: false`, `subagent: true`, `tools: [read_file, send_message]`, `commandExecutionPolicy: "off"`, and all Markdown instructions remain unchanged.
+- **Historical Configuration C comparison:** Verified byte-for-byte identical to `.agents/agents/design-critic.md` at commit `8eb0cc7` (`git diff 8eb0cc7 -- .agents/agents/design-critic.md` empty).
+
+### Documentation & Architectural Decision Record Updates
+
+- **Architectural Decision Record:** Created [001-v1.1-default-configuration.md](decisions/001-v1.1-default-configuration.md) (`Status: Accepted`), documenting the Configuration C selection, scientific neutrality framing, Configuration D reversibility, links to [skill-discovery-study.md](experiments/skill-discovery-study.md), and the approved future two-artifact distribution requirement (complete development repository plus a future lightweight operational distribution ZIP generated from final validated operational files).
+- **Operational documentation aligned:** Updated `README.md`, `AGENTS.md`, and `docs/orchestration.md` to reflect the dedicated `lab-orchestrator` main agent, Configuration C default, reversible Configuration D switching instructions, clear distinction between procedural/declared/observed/verified tool boundaries without claiming exclusive enforcement, separation of operational instructions from historical research archives, and V1.1 release-candidate status.
+- **Prompt archived:** Saved the complete LAB-014 prompt verbatim in [014-configuration-selection.md](prompts/014-configuration-selection.md).
+- **Historical records preserved:** `docs/experiments/skill-discovery-study.md`, all prior `docs/validation.md` entries, and all prior archived prompts remain unchanged.
+
+### Static Validation Outcome & Remaining Requirements
+
+- **Static validation result:** **PASS (static only)** — verified repository baseline, exact Configuration C parity with `8eb0cc7`, presence of `.agents/skills/web-improvement-coach/SKILL.md`, preservation of all other agents, skills, fixtures, orchestration limits, and historical records, compliance with change boundaries, content hygiene, and `git diff --check`.
+- **Execution boundaries observed:** `0` subagent invocations, `0` skill executions, `0` new experimental runs, `0` runtime tests, `0` packaging operations, `0` global configuration changes, and `0` remote Git operations.
+- **Remaining runtime and distribution validation requirements:** V1.1 remains a **release candidate**. Integrated V1.1 runtime validation across all persistent agents and skills (including IDE/CLI and non-interactive headless modes as applicable), final documentation review, and future lightweight distribution ZIP generation and installation verification remain pending in subsequent tasks.

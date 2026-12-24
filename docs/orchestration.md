@@ -1,8 +1,8 @@
-# Orchestration Protocol — V1.0
+# Orchestration Protocol
 
 ## Roles
 
-- Orchestrator: task selection, delegation, coordination, and final reporting.
+- Orchestrator (`lab-orchestrator` main agent when selected, or the primary agent): task selection, delegation, coordination, and final reporting.
 - Bug Hunter: technical defect analysis.
 - Design Critic: visual and usability analysis.
 - Verifier: independent validation of specific findings.
@@ -19,6 +19,11 @@
 7. Apply a requested skill if relevant.
 8. Consolidate the results and conclude execution.
 
+## Skills
+
+- `web-improvement-coach` is explicitly associated with `design-critic` in the default V1.1 configuration (Configuration C). This association does not guarantee that the runtime restricts `design-critic` exclusively to that skill; actual skill availability depends on runtime configuration and the execution environment.
+- `minimizer` remains an independent reusable skill without an agent-specific association and is applied when explicitly requested.
+
 ## Resource Limits
 
 - Maximum two worker invocations per run.
@@ -27,6 +32,8 @@
 - No recursive delegation.
 - No automatic retries or unrestricted revision loops.
 - Request user approval before exceeding these limits.
+
+These limits and read-only rules are operational governance constraints. Declared frontmatter tools and runtime tool exposure depend on the host platform and were not adversarially tested for exclusive enforcement.
 
 ## Anomaly Handling
 

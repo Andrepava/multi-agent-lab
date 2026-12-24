@@ -4,7 +4,7 @@
 
 This laboratory provides lightweight, reusable, platform-adaptable multi-agent workflows for website analysis and improvement.
 
-The primary agent acts as the orchestrator when the user explicitly requests laboratory execution.
+The dedicated `lab-orchestrator` main agent acts as the orchestrator when selected; otherwise, the primary agent acts as the orchestrator when the user explicitly requests laboratory execution.
 
 ## Operating Rules
 
@@ -23,7 +23,7 @@ The primary agent acts as the orchestrator when the user explicitly requests lab
 
 Read `docs/orchestration.md` only when multi-agent execution is requested.
 
-Do not automatically load historical prompts or validation records.
+Do not automatically load historical prompts, research studies, architectural decision records, or validation records during normal laboratory execution.
 
 Skills are reusable procedures, not independent agents.
 
