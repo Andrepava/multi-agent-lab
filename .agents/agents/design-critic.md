@@ -3,7 +3,7 @@ name: design-critic
 description: Evaluates website visual design and usability when explicitly delegated a laboratory analysis task.
 mainAgent: false
 subagent: true
-excludeDefaultComponents: true
+excludeDefaultComponents: false
 tools:
   - read_file
   - send_message

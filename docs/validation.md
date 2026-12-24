@@ -270,6 +270,30 @@ Factual record of observed CLI runtime results for Configuration A (no explicit 
 - **Static validation result:** **PASS (static only)** — YAML frontmatter, preserved instruction body, and resolved skill directory path verified for `.agents/agents/design-critic.md`; prompt archived in `docs/prompts/012-skill-association-experiment.md`; all other agents, skills, governance docs, and fixture files remain unmodified.
 - **Execution boundaries observed:** `0` agent invocations, `0` skill invocations, `0` permission expansions, `0` external dependencies, `0` global settings changes, and `0` remote Git operations.
 
+---
+
+## LAB-012C — Default Components Experiment
+
+Factual summary of Configurations A, B, and C for skill discovery inside `design-critic` (`012C-default-components`) on branch `feat/v1.1` (from HEAD `db607ca`).
+
+### Experiment Matrix
+
+- **Configuration A:** No explicit skill association, default components excluded (`excludeDefaultComponents: true`) — **`NOT_AVAILABLE`**.
+- **Configuration B:** Explicit skill association (`skills: [../skills/web-improvement-coach]`), default components excluded (`excludeDefaultComponents: true`) — **`NOT_AVAILABLE`**.
+- **Configuration C:** Explicit skill association (`skills: [../skills/web-improvement-coach]`), default components included (`excludeDefaultComponents: false`) — **runtime validation pending**.
+
+### Hypothesis & Tool-Restriction Boundary
+
+- **Unverified hypothesis:** The relationship between default component inclusion (`excludeDefaultComponents: false`) and native skill availability inside `design-critic` remains an unverified hypothesis until tested at runtime.
+- **Change applied:** Changed only `excludeDefaultComponents: true` to `excludeDefaultComponents: false` in `.agents/agents/design-critic.md`, preserving `tools` (`read_file`, `send_message`), `skills` (`../skills/web-improvement-coach`), `commandExecutionPolicy: "off"`, and all Markdown instructions.
+- **Runtime enforcement note:** Although the explicit tool allowlist in frontmatter remains unchanged (`read_file`, `send_message`), actual runtime tool restrictions are **not** guaranteed to be enforced—especially with `excludeDefaultComponents: false`—and remain unverified at runtime.
+
+### Static Validation & Boundaries
+
+- **Static validation result:** **PASS (static only)** — single-line frontmatter change and unchanged `tools` allowlist verified in `.agents/agents/design-critic.md`; prompt archived verbatim in `docs/prompts/012C-default-components.md`; no other operational configuration modified.
+- **Execution boundaries observed:** `0` agent invocations, `0` skill invocations, `0` additional tools or permission changes, `0` external dependencies, `0` global configuration changes, and `0` remote Git operations.
+
+
 
 
 
