@@ -175,3 +175,30 @@ Factual summary from `009-closure` documentation completion and final local vali
 - **Screenshot hygiene:** Visual inspection and PNG chunk inspection (`IHDR`, `sRGB`, `gAMA`, `pHYs`, `IDAT`, `IEND`) confirmed `tests/fixture-render.png` contains no unintended personal information and no text metadata chunks (only the rendered fixture and generic DevTools responsive viewport toolbar).
 - **Workspace cleanliness:** No unexpected files, ignored build outputs, or external dependencies exist.
 - **Closure outcome:** **PASS — Multi-Agent Lab V1.0 locally verified and ready for closure.**
+
+---
+
+## LAB-010 — Dedicated Orchestrator Definition (Static Validation)
+
+Factual discovery, compatibility, and static-validation summary from `010-orchestrator-definition` on branch `feat/v1.1` (branched from `main` at `eb551c2`).
+
+### Local CLI Discovery Baseline
+
+- **CLI version:** `1.6.3`.
+- **CLI availability:** CLI executable available through its absolute path.
+- **CLI agent flags/subcommands:** `--agent` and `agents` supported according to local CLI help.
+- **Initial CLI inventory:** Initial `agents` command returned no listed agents.
+- **Runtime invocation status:** Dedicated Orchestrator runtime invocation remains untested.
+
+### Frontmatter Compatibility Check & Revision
+
+- **Original compatibility uncertainty:** The initial LAB-010 specification proposed `excludeDefaultComponents: false`, `commandExecutionPolicy: "off"`, and an explicit `tools` list (`read_file`, `invoke_subagent`, `manage_subagents`, `send_message`). Checking locally available Antigravity customization documentation confirmed `name`, `description`, `mainAgent`/`subagent` key names (documented for `subagent: true` / `mainAgent: false`), and `tools` with `read_file`, but could not establish compatibility for `excludeDefaultComponents: false`, `commandExecutionPolicy: "off"`, standalone `mainAgent: true` discovery/selection semantics, or frontmatter `tools` allowlist support for `invoke_subagent`, `manage_subagents`, and `send_message`.
+- **Authorized revision:** `.agents/agents/lab-orchestrator.md` was created using minimal frontmatter (`name`, `description`, `mainAgent: true`, `subagent: false`) while preserving the full instruction body. Explicit `tools` allowlists, `excludeDefaultComponents`, and `commandExecutionPolicy` were intentionally omitted for this initial compatibility test.
+- **Capability & enforcement boundary:** Under this minimal frontmatter, the primary agent retains its default runtime capabilities and relies on procedural governance constraints (`AGENTS.md`, `docs/orchestration.md`, and the agent instruction body). Technical enforcement of read-only or no-command restrictions is **not** claimed.
+
+### Static Validation & Remaining Limitations
+
+- **Static validation result:** **PASS (static only)** — valid YAML frontmatter and required Markdown sections in `.agents/agents/lab-orchestrator.md`; original prompt and user revision archived in `docs/prompts/010-orchestrator-definition.md`; all V1.0 subagents, skills, governance rules, orchestration protocol, and test fixture remain unmodified; no skills associated with any agent.
+- **Execution boundaries observed:** `0` agent invocations, `0` skill invocations, `0` global configuration changes, `0` external dependencies, and `0` remote Git operations.
+- **Remaining uncertainty:** Runtime compatibility—including CLI discovery via `agents`, selection via `--agent`, and live orchestrator behavior—remains untested and will be verified separately through the actual CLI.
+
