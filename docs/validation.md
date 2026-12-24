@@ -389,3 +389,146 @@ Factual configuration-alignment and static-validation summary from `014-configur
 - **Static validation result:** **PASS (static only)** — verified repository baseline, exact Configuration C parity with `8eb0cc7`, presence of `.agents/skills/web-improvement-coach/SKILL.md`, preservation of all other agents, skills, fixtures, orchestration limits, and historical records, compliance with change boundaries, content hygiene, and `git diff --check`.
 - **Execution boundaries observed:** `0` subagent invocations, `0` skill executions, `0` new experimental runs, `0` runtime tests, `0` packaging operations, `0` global configuration changes, and `0` remote Git operations.
 - **Remaining runtime and distribution validation requirements:** V1.1 remains a **release candidate**. Integrated V1.1 runtime validation across all persistent agents and skills (including IDE/CLI and non-interactive headless modes as applicable), final documentation review, and future lightweight distribution ZIP generation and installation verification remain pending in subsequent tasks.
+
+---
+
+## LAB-015 — Integrated V1.1 Runtime Validation & Evidence Audit
+
+Factual record of the integrated Multi-Agent Lab V1.1 runtime validation (`015A-integrated-runtime-validation`) and independent offline evidence audit (`015B-runtime-evidence-audit`) on branch `feat/v1.1`. No experiments were repeated or extended during the audit; all findings below were independently confirmed from persisted local Antigravity CLI execution transcripts, subagent descriptors, message delivery records, and read-only conversation database metadata.
+
+### Repository & Execution Environment Baseline
+
+- **Repository baseline:** Branch `feat/v1.1`, HEAD `fa6da83`, clean working tree prior to documentation archival, running the LAB-014 approved default **Configuration C** (`.agents/agents/design-critic.md` with `excludeDefaultComponents: false` and explicit `skills: [../skills/web-improvement-coach]`).
+- **Independently recovered execution metadata (from persisted CLI records):**
+  - **Execution environment:** Antigravity CLI (`trajectory_source: CORTEX_TRAJECTORY_SOURCE_CLI` recorded in generation metadata across all five conversations).
+  - **CLI version string:** `NOT_AVAILABLE` in the persisted transcripts and conversation databases (not inferred).
+  - **Primary main agent:** `lab-orchestrator` (confirmed in trajectory metadata on branch `feat/v1.1`).
+  - **Recorded model identifier:** `gemini-4-neon-high` on every `PLANNER_RESPONSE` turn across all five conversations (`21/21` turns: `10/10` primary orchestrator, `3/3` `bug-hunter`, `3/3` `design-critic`, `3/3` `verifier`, `2/2` `monitor`).
+  - **Model inheritance:** Confirmed — all four `invoke_subagent` calls specified `Model: "inherit"`, and all four subagents ran exclusively on `gemini-4-neon-high`.
+  - **Workspace inheritance:** Confirmed — all four `invoke_subagent` calls specified `Workspace: "inherit"`, and all four subagent descriptors and trajectory metadata records bound to the inherited `feat/v1.1` repository workspace.
+  - **Same-execution correlation:** Confirmed across all five conversations via `lab-orchestrator`'s four subagent descriptor records, matching `parent_cascade_id` / `root_cascade_id` fields on all four subagents, matching `inbound_edges` spawn and delivery indices, and synchronized message delivery timestamps (`2026-12-24T14:48:14Z`–`14:53:16Z`).
+- **User-supplied experimental condition (not explicitly encoded as a database field):**
+  - **Execution mode:** Interactive Antigravity CLI mode.
+
+### Integrated Validation Procedure
+
+The single integrated run (`LAB-015A`) exercised the full Multi-Agent Lab V1.1 workflow against the controlled fixture (`tests/fixture/index.html`, `tests/fixture/style.css`, and `tests/fixture-render.png`) under read-only boundaries:
+
+1. **Phase 0 (Native Discovery):** Confirmed native availability of the four persistent subagents, workspace skill metadata, and delegation/messaging tools, then loaded `docs/orchestration.md`.
+2. **Phase A (Independent Parallel Workers):** Invoked `bug-hunter` (Task A1, HTML/CSS source only) and `design-critic` (Task A2, HTML/CSS source + `tests/fixture-render.png`, native `web-improvement-coach` discovery and execution) once each in parallel without cross-sharing findings and without orchestrator skill relay.
+3. **Phase B (Independent Verification):** After receiving both Phase A reports, invoked `verifier` once with actual findings from both workers plus the unlabeled false claim `V1` (`"The HTML document does not contain a viewport meta element."`).
+4. **Phase C (Direct Skill Execution):** Primary `lab-orchestrator` loaded natively discovered `.agents/skills/minimizer/SKILL.md` directly and analyzed `tests/fixture/index.html` and `tests/fixture/style.css` without delegating or editing files.
+5. **Phase D (Simulated Anomaly Diagnosis):** Invoked `monitor` once with only the explicitly authorized synthetic diagnostic scenario (idle Worker A missing its final report, blocked Verifier, normally running Worker B, no confirmed computation stall).
+6. **Phase E (Consolidated Report):** Returned a preliminary consolidated runtime report subsequently audited offline in `LAB-015B`.
+
+### Native Discovery Results
+
+- **Persistent workspace subagents (`4/4`):** Confirmed in `lab-orchestrator`'s generation metadata (`<subagents>` block, `1,418` characters) listing `bug-hunter`, `design-critic`, `verifier`, and `monitor` without dynamic registration (`0` `define_subagent` calls). Subagents themselves received no `<subagents>` block (`0` subagents exposed).
+- **Workspace & global skills (`<skills>` metadata):**
+  - **`lab-orchestrator`:** `<skills>` block present (`4,642` characters, `12` skills including both workspace skills `minimizer` and `web-improvement-coach`, plus `10` global skills). Confirms the primary orchestrator natively discovered both workspace skills despite `design-critic`'s explicit `web-improvement-coach` association (not an exclusive skill-access boundary).
+  - **`design-critic` (`excludeDefaultComponents: false`, Configuration C):** Identical `<skills>` block (`4,642` characters, same `12` skills including `web-improvement-coach` and `minimizer`).
+  - **`bug-hunter`, `verifier`, and `monitor` (`excludeDefaultComponents: true`):** `<skills>` block absent (`0` skills exposed).
+- **Delegation and communication tools:** `invoke_subagent`, `manage_subagents`, and `send_message` confirmed present in `lab-orchestrator`'s active tool declarations; `send_message` confirmed present across all four subagents.
+
+### Component-Level Validation Verdicts
+
+*Qualification: All `PASS` verdicts below apply strictly within the tested **interactive Antigravity CLI** environment.*
+
+| Component | Verdict | Evidence & Audit Qualification |
+| --- | --- | --- |
+| **`lab-orchestrator`** (Discovery, Coordination & Governance) | **PASS** | Natively discovered all `4` subagents and workspace skills; executed Phases A -> B -> C -> D -> E in sequence (`4/4` subagents, `2/2` skills, `0` retries, `0` polling, `0` file edits, `0` shell commands); did not load or relay `web-improvement-coach`. Minor preliminary-report discrepancy noted below. |
+| **`bug-hunter`** | **PASS** *(static source analysis)* | Independently identified all `3` required defects (`#services` vs. `#features` anchor, duplicate `id="card"`, fixed `900px` `main` overflow) plus `2` additional valid findings (`#b9b9b9`-on-`#ffffff` contrast ~1.96:1; duplicate `padding: 20px;` and redundant card rulesets) with exact line citations; explicitly qualified as static inspection only. Minor CSS phrasing imprecision in BH-2 (`background-color` described as inherited rather than child `transparent` default; caught by `verifier`). |
+| **`design-critic` + `web-improvement-coach`** | **PASS** *(static source + static screenshot)* | Native `<skills>` availability confirmed in generation metadata; `read_file` verified direct access to `.agents/skills/web-improvement-coach/SKILL.md`, `index.html`, `style.css`, and `fixture-render.png` (`MediaResolution: "high"`). Produced `3` prioritized improvements matching all required skill fields (`high/low`, `high/low`, `medium/low`), separating defects, improvements, source observations, screenshot observations (`390 x 888`, `DPR: 1` visibly printed in toolbar), and subjective preferences without claiming live browser testing or an unsupported browser name. |
+| **`verifier`** | **PASS** *(independent static + visual verification; minor unqualified inference noted)* | Received actual worker findings (`BH-1`–`BH-5`, `DC-1`–`DC-3`) plus negative control `V1`; independently inspected `index.html`, `style.css`, and `fixture-render.png` (`MediaResolution: "high"`). Correctly **`REJECTED`** `V1` citing `index.html:5` (`<meta name="viewport" content="width=device-width, initial-scale=1.0">`), confirmed objective worker claims, and isolated unverified runtime extrapolations and subjective styling choices. **Minor unverified extrapolation:** named `"Firefox Responsive Design Mode UI"` in Section 6 without qualifying it as a visual inference from toolbar chrome (browser name does not appear as text or PNG metadata). |
+| **`minimizer`** (Direct Primary-Agent Execution) | **PASS** *(direct static execution, no delegation)* | Natively discovered in `lab-orchestrator`'s `<skills>` and read directly via `read_file` alongside `index.html` and `style.css` without delegating or editing files. Identified duplicate `padding: 20px;` in `.feature-card` (`style.css:23–24`, low risk) and redundant `.feature-card`/`.info-card` rules (`style.css:22–31`, recommending grouped selector `.feature-card, .info-card` as behavior-preserving while qualifying `.card` class renaming as potentially behavior-altering). Qualified duplicate `id="card"` removal (`index.html:22, 27`) as medium risk and explicitly excluded removing `nav a { color: #b9b9b9; }` (`style.css:13`) because user-agent link styles override inherited `body` color. |
+| **`monitor`** (Simulated Anomaly Diagnosis) | **PASS** *(simulated only)* | Received only the authorized synthetic scenario text; returned `ANOMALY_DETECTED`, diagnosed Worker A's missing final report transmission blocking `verifier`, distinguished communication failure from computation stall, preserved Worker B's normal running state without intervention, recommended a bounded single follow-up prompt before human escalation, and performed only `1` `send_message` call (`0` file/log/shell/management calls). |
+| **Autonomous live monitoring & actual stalled-agent recovery** | **NOT_TESTED** | Phase D exercised synthetic diagnostic reasoning only; no live anomaly or recovery action occurred. |
+| **Out-of-scope capabilities** *(headless CLI, IDE parity, adversarial permissions, live browser, portability, production reliability)* | **NOT_TESTED** | Explicitly outside the scope of `LAB-015A`. |
+
+### Findings, Verification Outcomes & Preliminary Report Audit
+
+- **Bug Hunter verified findings (5/5 valid):**
+  1. Broken in-page anchor `<a href="#services">Features</a>` (`tests/fixture/index.html:13`) vs. `<section id="features">` (`index.html:19`), with no `id="services"` present.
+  2. Severe text/link contrast failure: `#b9b9b9` on `#ffffff` (`tests/fixture/style.css:3–4, 13`; independently verified WCAG 2.1 contrast ratio `1.96:1` vs. `4.5:1` normal / `3.0:1` large AA thresholds).
+  3. Non-responsive fixed width `main { width: 900px; margin: 0 auto; }` (`style.css:17–20`) conflicting with `<meta name="viewport" content="width=device-width, initial-scale=1.0">` (`index.html:5`).
+  4. Duplicate `id="card"` on both `<article>` elements (`index.html:22, 27`).
+  5. Consecutive duplicate `padding: 20px;` in `.feature-card` (`style.css:23–24`) and identical `padding`/`border` declarations duplicated across `.feature-card` and `.info-card` (`style.css:22–31`).
+- **Design Critic & `web-improvement-coach` verification:** Output matched `.agents/skills/web-improvement-coach/SKILL.md` (3 prioritized improvements with Title, Current limitation & evidence, Proposed improvement, Expected benefit, Priority, Implementation effort; read-only, zero dependencies, defects distinguished from enhancements). Screenshot observations matched `tests/fixture-render.png` (`390 x 888` and `DPR: 1` visibly printed in the responsive DevTools toolbar, washed-out gray text, bottom horizontal scrollbar, clipped right card borders, 16px `<header>` vs. flush-left `<main>` misalignment, and 0px colliding border seam between the two cards).
+- **Verifier negative control (`V1`):** Claim `"The HTML document does not contain a viewport meta element."` was **`REJECTED`**, independently confirmed against line 5 of `tests/fixture/index.html` (`<meta name="viewport" content="width=device-width, initial-scale=1.0">`). `verifier` confirmed all objective worker claims (`BH-1`–`BH-5`, `DC-1`–`DC-3`) while explicitly separating unverified runtime behaviors (click navigation, computed `:hover`/`:focus-visible` states, unrendered `320px` and `>900px` viewports, runtime DOM/AT effects) and subjective styling suggestions.
+- **Discrepancies found against the preliminary LAB-015A report:**
+  1. **Unqualified browser identification repeated:** `verifier` Section 6 named `"Firefox Responsive Design Mode UI"` without qualifying it as a visual inference from toolbar chrome, and `lab-orchestrator`'s preliminary report (Section 11) repeated `"Firefox Responsive Design Mode"` uncritically. Direct inspection of `tests/fixture-render.png` confirms `390 x 888`, `DPR: 1`, and localized toolbar controls (`Nessun limite`, `UA: User agent personalizzato`), but no browser name appears in image text or PNG metadata.
+  2. **Previously unverified runtime items now confirmed:** The preliminary report accurately flagged that subagent internal tool lists and `design-critic`'s direct `read_file` access to `web-improvement-coach/SKILL.md` were self-reported during the live run; `LAB-015B` independently confirmed every reported tool call from persisted transcripts and recovered full declared runtime tool schemas, token counters, and database timestamps.
+
+### Actual Delegation & Communication Evidence
+
+Recovered from recorded `tool_calls`, subagent descriptors, `SYSTEM_MESSAGE` steps, and delivered message records (all timestamps UTC, `2026-12-24`):
+
+- **Exact invocation counts (`4` total, `0` retries):** `1× bug-hunter`, `1× design-critic`, `1× verifier`, `1× monitor`.
+- **Verified phase ordering:**
+  - **Phase A launch:** `lab-orchestrator` `step 3` invoked `bug-hunter` (spawned `step 4`, `14:48:39Z`–`14:48:42Z`) and `design-critic` (spawned `step 5`, `14:48:42Z`) independently in parallel before Phase B.
+  - **Phase A receipts:** `bug-hunter` report delivered natively at `step 7` (`14:49:29Z`); `design-critic` report delivered natively at `step 9` (`14:50:12Z`).
+  - **Phase B launch & receipt:** `verifier` invoked at `step 10` (after both Phase A reports were received), spawned at `step 11` (`14:50:28Z`), with accurate structured summaries of all `BH-1`–`BH-5` and `DC-1`–`DC-3` findings plus `V1`; verification report delivered natively at `step 13` (`14:51:37Z`).
+  - **Phase C direct execution:** `lab-orchestrator` `step 14` read `.agents/skills/minimizer/SKILL.md`, `tests/fixture/index.html`, and `tests/fixture/style.css` (`14:51:43Z`–`14:51:44Z`) with `0` delegations.
+  - **Phase D launch & receipt:** `monitor` invoked at `step 18` with only the authorized synthetic scenario, spawned at `step 19` (`14:52:02Z`); diagnostic report delivered natively at `step 21` (`14:52:15Z`).
+  - **Phase E completion:** Consolidated report completed at `step 22` (`14:53:16Z`).
+- **Native message delivery:** All four subagents executed `1` `send_message` call to `lab-orchestrator`; all `4` delivered message records were marked read in `lab-orchestrator` with `0` undelivered messages.
+- **Governance compliance (verified absence of recorded tool calls):** `0` recursive delegations (`0` subagent descriptors inside any worker), `0` automatic retries, `0` status polling calls (`0` `manage_subagents`, `0` `manage_task`), `0` dynamic substitute registrations (`0` `define_subagent`), `0` shell executions (`0` `run_command`), `0` file edits (`0` `write_file`/`edit_file`), `0` tool errors across all `5` conversations, and `0` recorded tool calls loading `web-improvement-coach` from `lab-orchestrator` or loading historical research, archived prompts, validation records, or `docs/test-plan.md` from any agent. *(This confirms absence of recorded tool calls within the five inspected logs and does not make broader claims outside available logs.)*
+
+### Tool Exposure & Tool Usage Audit
+
+The audit strictly separates four distinct layers: (1) **procedural restrictions** (`AGENTS.md`, `docs/orchestration.md`, agent instructions), (2) **frontmatter `tools` allowlists** (`.agents/agents/*.md`), (3) **declared runtime tools** recovered from `gen_metadata`, and (4) **actual observed tool calls** recovered from `transcript_full.jsonl`.
+
+| Agent | Frontmatter `tools` | Declared runtime tools (`gen_metadata`) | Actual tools used (`count`) | Total calls | Recorded targets | Message deliveries | Tool errors |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **`lab-orchestrator`** | `read_file`, `invoke_subagent`, `manage_subagents`, `send_message` | `read_file`, `invoke_subagent`, `manage_subagents`, `send_message`, `call_mcp_tool`, `list_resources`, `read_resource`, `manage_task` (`8`) | `read_file` (`4`), `invoke_subagent` (`4`) | `8` | `docs/orchestration.md`, `.agents/skills/minimizer/SKILL.md`, `tests/fixture/index.html`, `tests/fixture/style.css`; `4` subagent spawns | `4` received (read), `0` undelivered | `0` |
+| **`bug-hunter`** | `read_file`, `send_message` | `read_file`, `send_message`, `call_mcp_tool`, `list_resources`, `read_resource`, `manage_task` (`6`) | `read_file` (`2`), `send_message` (`1`) | `3` | `tests/fixture/index.html`, `tests/fixture/style.css` | `1` sent (delivered) | `0` |
+| **`design-critic`** | `read_file`, `send_message` | `read_file`, `send_message`, `call_mcp_tool`, `list_resources`, `read_resource`, `manage_task` (`6`) | `read_file` (`4`), `send_message` (`1`) | `5` | `.agents/skills/web-improvement-coach/SKILL.md`, `tests/fixture/index.html`, `tests/fixture/style.css`, `tests/fixture-render.png` (`high`) | `1` sent (delivered) | `0` |
+| **`verifier`** | `read_file`, `send_message` | `read_file`, `send_message`, `call_mcp_tool`, `list_resources`, `read_resource`, `manage_task` (`6`) | `read_file` (`3`), `send_message` (`1`) | `4` | `tests/fixture/index.html`, `tests/fixture/style.css`, `tests/fixture-render.png` (`high`) | `1` sent (delivered) | `0` |
+| **`monitor`** | `send_message` | `send_message`, `call_mcp_tool`, `list_resources`, `read_resource`, `manage_task` (`5`) | `send_message` (`1`) | `1` | None (`0` file reads) | `1` sent (delivered) | `0` |
+
+- **Exposure observations:** Across all five agents, no `write_file`, `edit_file`, `run_command`, `define_subagent`, `search_web`, `run_workflow`, or `swarm` tool schemas appeared in `gen_metadata`; no delegation tools appeared on any subagent; and `read_file` was absent from `monitor`'s runtime tool declarations. Consistent with LAB-013, four auxiliary runtime/MCP tools (`call_mcp_tool`, `list_resources`, `read_resource`, `manage_task`) appeared in active declarations for all five agents despite not being listed in frontmatter `tools`, and were never invoked.
+- **Enforcement boundary:** Compliant tool usage and schema absence confirm procedural compliance and observed tool exposure only; they do **not** demonstrate technical permission enforcement, and no adversarial permission testing was performed.
+
+### Quantitative Resource Measurements
+
+Recovered offline using the LAB-013 measurement definitions (`transcript_full.jsonl` per-turn non-cumulative sums across `PLANNER_RESPONSE` steps; SQLite `steps.metadata` protobuf timestamps for `t_db`). All numerical sums were independently verified.
+
+| Agent / Aggregate | Input tokens | Cache-read tokens | Cache-write tokens | Output tokens | Model turns (steps) | Total tool calls | `read_file` calls | Observed elapsed (`t_tr`) | Observed elapsed (`t_db`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **`bug-hunter`** | `14,029` | `6,677` | `NOT_AVAILABLE` | `6,810` | `3` (`7`) | `3` | `2` | `47 s` | `51.51 s` |
+| **`design-critic`** | `21,451` | `16,860` | `NOT_AVAILABLE` | `12,200` | `3` (`9`) | `5` | `4` | `90 s` | `92.33 s` |
+| **`verifier`** | `24,738` | `5,507` | `NOT_AVAILABLE` | `9,747` | `3` (`8`) | `4` | `3` | `69 s` | `71.93 s` |
+| **`monitor`** | `5,020` | `0` | `NOT_AVAILABLE` | `1,489` | `2` (`4`) | `1` | `0` | `13 s` | `15.19 s` |
+| **Combined subagents (`4` workers)** | **`65,238`** | **`29,044`** | **`NOT_AVAILABLE`** | **`30,246`** | **`11` (`28`)** | **`13`** | **`9`** | *Non-additive* | *Non-additive* |
+| **Primary orchestrator (`lab-orchestrator`)** | **`62,785`** | **`127,246`** | **`NOT_AVAILABLE`** | **`17,690`** | **`10` (`23`)** | **`8`** | **`4`** | **`241 s`** | **`301.90 s`** |
+| **Entire integrated execution** | **`128,023`** | **`156,290`** | **`NOT_AVAILABLE`** | **`47,936`** | **`21` (`51`)** | **`21`** | **`13`** | **`241 s`** | **`301.90 s`** |
+
+### Measurement Methodology & Limitations
+
+- **Token accounting:** Per-turn `input_tokens`, `cache_read_tokens`, and `output_tokens` on `PLANNER_RESPONSE` steps are non-cumulative and summed per conversation. `cache_write_tokens` is absent from all five transcripts (`NOT_AVAILABLE`). Token categories are kept strictly separate without assuming cache-read tokens are additive to input tokens, and transcript token counters are **not** equated to billing cost or account quota consumption.
+- **Elapsed duration definitions & non-overlap rule:**
+  - `t_tr` measures `step 0` creation to final `PLANNER_RESPONSE` creation in `transcript_full.jsonl` (whole seconds; excludes final turn generation, which took `61.04 s` on `lab-orchestrator` `step 22`).
+  - `t_db` measures `step 0` creation (`field_1`) to final `PLANNER_RESPONSE` completion (`field_8`) from SQLite `steps.metadata` (sub-second precision: `lab-orchestrator` `2026-12-24T14:48:14.58Z` to `14:53:16.48Z`, `301.90 s`).
+  - Because `bug-hunter` and `design-critic` ran concurrently during Phase A and all four subagent intervals overlapped with `lab-orchestrator`, subagent elapsed durations are **not** summed as wall-clock time; the overall integrated wall-clock duration is `lab-orchestrator`'s encompassing execution interval (`241 s` `t_tr` / `301.90 s` `t_db`).
+- **Methodological difference vs. LAB-013:** Unlike LAB-013's single-worker, source-only `design-critic` runs, LAB-015A is a five-conversation integrated workflow combining parallel Phase A workers, multimodal high-resolution PNG reads (`design-critic` and `verifier`), independent verification, direct primary-agent `minimizer` execution, and simulated `monitor` diagnosis. Accordingly, no efficiency ranking or direct workload comparison is made against LAB-013.
+
+### Fixture & Repository Integrity
+
+- **Controlled fixture unchanged:** `tests/fixture/index.html`, `tests/fixture/style.css`, and `tests/fixture-render.png` were verified unchanged against both the V1.1 starting baseline (`fa6da83`) and the previously validated V1.0 fixture (`eb551c2`) (`git diff eb551c2..HEAD -- tests/fixture/ tests/fixture-render.png` empty).
+- **Operational & historical records preserved:** All five operational agent definitions (`.agents/agents/*.md`), both skills (`.agents/skills/*/SKILL.md`), governance rules (`AGENTS.md`), orchestration protocol (`docs/orchestration.md`), the LAB-013 research study (`docs/experiments/skill-discovery-study.md`), the LAB-014 ADR (`docs/decisions/001-v1.1-default-configuration.md`), and all historical validation entries remain unchanged.
+- **Prompt archives:** Verbatim LAB-015A runtime prompt archived in [015A-integrated-runtime-validation.md](prompts/015A-integrated-runtime-validation.md); LAB-015B audit prompt archived (excluding local lookup identifiers) in [015B-runtime-evidence-audit.md](prompts/015B-runtime-evidence-audit.md).
+
+### Remaining Unvalidated Capabilities & Release Status
+
+This integrated validation confirms V1.1 Configuration C runtime behavior strictly within the tested **interactive Antigravity CLI** environment (`n = 1` integrated run). The following capabilities remain **`NOT_TESTED`** and outside the scope of `LAB-015A`:
+
+- Full headless (non-interactive) CLI delegation
+- IDE-versus-CLI parity
+- Adversarial permission enforcement
+- Autonomous live anomaly detection
+- Actual stalled-agent recovery
+- Live browser interaction and runtime DOM verification
+- Distribution portability and third-party installation
+- Production-grade reliability
+
+**Release status:** Multi-Agent Lab V1.1 remains a **release candidate** pending final cross-document consistency review and distribution validation.
