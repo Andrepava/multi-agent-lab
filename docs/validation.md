@@ -202,3 +202,26 @@ Factual discovery, compatibility, and static-validation summary from `010-orches
 - **Execution boundaries observed:** `0` agent invocations, `0` skill invocations, `0` global configuration changes, `0` external dependencies, and `0` remote Git operations.
 - **Remaining uncertainty:** Runtime compatibility—including CLI discovery via `agents`, selection via `--agent`, and live orchestrator behavior—remains untested and will be verified separately through the actual CLI.
 
+---
+
+## LAB-011R1 — Explicit Agent Dependencies (Provisional Compatibility Hypothesis)
+
+Factual record of observed local CLI behavior after LAB-010 and the static-only `011-explicit-agent-dependencies` update on branch `feat/v1.1` (from HEAD `9e40b32`).
+
+### Observed CLI Runtime Results
+
+- **Reported CLI versions:** `1.6.3` and `1.6.4`.
+- **Main agent discovery & direct selection:** **PASS** — `lab-orchestrator` was discovered and directly selectable in the CLI.
+- **Native subagent delegation:** **BLOCKED** — native subagent delegation from `lab-orchestrator` was blocked in both print and interactive CLI modes.
+
+### Provisional Compatibility Hypothesis
+
+- **Change applied:** Added only the frontmatter `agents` list (`./bug-hunter.md`, `./design-critic.md`, `./verifier.md`, `./monitor.md`) to `.agents/agents/lab-orchestrator.md`, preserving all other frontmatter, instruction text, tool permissions, and V1.0 configurations.
+- **Status:** Treated strictly as a **provisional compatibility hypothesis**, not a confirmed fix. Whether declaring explicit `agents` references unblocks native CLI subagent delegation remains unverified until tested in the CLI.
+
+### Static Validation & Boundaries
+
+- **Static validation result:** **PASS (static only)** — YAML frontmatter and preserved instruction body verified in `.agents/agents/lab-orchestrator.md`; all four relative agent paths (`./bug-hunter.md`, `./design-critic.md`, `./verifier.md`, `./monitor.md`) resolve to existing files in `.agents/agents/`; prompt archived in `docs/prompts/011-explicit-agent-dependencies.md`; all V1.0 subagents, skills, governance rules, orchestration protocol, and test fixture remain unmodified.
+- **Execution boundaries observed:** `0` agent invocations, `0` skill associations, `0` tool permission changes, `0` external dependencies, `0` global configuration changes, and `0` remote Git operations.
+
+

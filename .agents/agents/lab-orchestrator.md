@@ -3,6 +3,11 @@ name: lab-orchestrator
 description: Coordinates bounded multi-agent website analysis and improvement workflows.
 mainAgent: true
 subagent: false
+agents:
+  - ./bug-hunter.md
+  - ./design-critic.md
+  - ./verifier.md
+  - ./monitor.md
 ---
 
 # Responsibility
