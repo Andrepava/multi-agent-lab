@@ -2,7 +2,7 @@
 
 A lightweight, reusable multi-agent laboratory developed as an educational exercise for the Boolean AI Web Developer course.
 
-> **Release Status:** V1.0 is locally verified (Antigravity IDE). V1.1 has completed integrated runtime validation in interactive Antigravity CLI (LAB-015), internal and independent static reviews (LAB-016 / LAB-016R), and release distribution preparation (LAB-017A), and remains a **release candidate** pending runtime portability verification and final closure.
+> **Release Status:** V1.0 is locally verified (Antigravity IDE). V1.1 has completed integrated runtime validation in interactive Antigravity CLI (LAB-015), internal and independent static reviews (LAB-016 / LAB-016R), static lightweight distribution verification (LAB-017A), a bounded single-worker portability smoke test in an independent workspace on the same host (LAB-017B), and final local release closure (LAB-018). V1.1 is **locally complete and ready for user-controlled publication** (no GitHub Release has been published yet).
 
 ## Project Overview
 
@@ -118,7 +118,7 @@ V1.0 was tested in the Antigravity IDE against a controlled HTML/CSS fixture (`t
 - `verifier` rejected an intentionally false claim, `design-critic` accessed rendered screenshot evidence (`tests/fixture-render.png`), and `monitor` validation used a simulated communication anomaly.
 - The functional validation runs (`LAB-007` and `LAB-008`) executed in continuing sessions; cold fresh-session native discovery of the four V1.0 subagents and two skills was verified separately and subsequently in `LAB-009` (without re-executing agents or skills). Integrated V1.0 execution and cold discovery were therefore not demonstrated within the same session.
 
-### V1.1 Interactive CLI Validation & Release-Candidate Status
+### V1.1 Interactive CLI Validation, Portability Smoke Test & Release Readiness
 
 V1.1 adds `lab-orchestrator` and adopts Configuration C as the default `design-critic` skill configuration. Following the four-configuration CLI `1.6.4` skill-discovery study (LAB-013), an integrated read-only V1.1 validation run (`LAB-015A`) and independent offline evidence audit (`LAB-015B`) were completed in interactive Antigravity CLI:
 
@@ -127,11 +127,16 @@ V1.1 adds `lab-orchestrator` and adopts Configuration C as the default `design-c
 - **Skills, verification, and simulated monitoring:** `design-critic` natively discovered, read, and applied `web-improvement-coach` with rendered screenshot access (`tests/fixture-render.png`); `lab-orchestrator` executed `minimizer` directly without delegation; `verifier` independently checked worker claims and rejected the false viewport `<meta>` claim; and `monitor` diagnosed an explicitly simulated communication anomaly without intervention.
 - **Audited qualifications:** The independent `LAB-015B` audit documented two minor discrepancies: `verifier` (and uncritically the preliminary `LAB-015A` report) named `"Firefox Responsive Design Mode"` without qualifying it as a visual inference from toolbar chrome, and `bug-hunter` used imprecise CSS inheritance phrasing in one contrast note (caught by `verifier`).
 
-V1.1 remains a **release candidate** pending independent runtime portability verification of the distribution package and final closure. Detailed validation records and static reviews are available in [docs/validation.md](docs/validation.md), [docs/reviews/016-final-consistency-review.md](docs/reviews/016-final-consistency-review.md), and [docs/reviews/016R-independent-review.md](docs/reviews/016R-independent-review.md).
+Following static distribution packaging verification (`LAB-017A`), package portability was exercised in an independent workspace on the same host (`LAB-017B`) using the extracted eleven-file lightweight distribution:
+
+- **Bounded portability smoke test (`LAB-017B`):** Dedicated `lab-orchestrator` selection, native discovery of all four persistent subagents (`bug-hunter`, `design-critic`, `verifier`, `monitor`) and both workspace-local laboratory skills (`web-improvement-coach`, `minimizer`), and exactly one native `design-critic` invocation with direct `read_file` access to and execution of `web-improvement-coach` on temporary static HTML/CSS fixtures were independently confirmed from CLI records without accessing the original development repository or research archive.
+- **Scope boundary:** `LAB-017B` was a bounded single-worker portability smoke test rather than a repeat of full integrated runtime validation; execution of the remaining components (`bug-hunter`, `verifier`, `monitor`, `minimizer`, and screenshot-backed visual inspection) was covered separately by `LAB-015`. `LAB-017B` does **not** claim installation on a different physical machine, a clean user profile, a different operating system, or universal Antigravity compatibility.
+
+Multi-Agent Lab V1.1 has completed local release closure (`LAB-018`) and is ready for user-controlled publication (no GitHub Release has been published yet). Detailed validation records and static reviews are available in [docs/validation.md](docs/validation.md), [docs/reviews/016-final-consistency-review.md](docs/reviews/016-final-consistency-review.md), and [docs/reviews/016R-independent-review.md](docs/reviews/016R-independent-review.md).
 
 ## Limitations
 
-- Portability of agent definitions depends on the target platform's configuration schema and native delegation capabilities; third-party distribution portability remains unverified pending LAB-017.
+- Portability of agent definitions depends on the target platform's configuration schema and native delegation capabilities; package portability was exercised only via a bounded single-worker smoke test in an independent workspace on the same host (`LAB-017B`) and does not establish installation on a different physical machine, clean user profile, different operating system, or universal Antigravity compatibility.
 - The skills follow the portable Agent Skills format.
 - Monitor provides on-demand diagnosis from supplied evidence only; autonomous live anomaly detection and actual stalled-agent recovery are **not** tested or implemented.
 - The laboratory does not implement a custom execution engine and is **not** a security sandbox.

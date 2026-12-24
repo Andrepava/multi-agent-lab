@@ -624,3 +624,107 @@ Factual summary of documentary remediation, licensing, installation guide creati
 - **Static validation only:** Passing static packaging and extraction checks confirms archive contents, relative path structure, and byte-for-byte file integrity only; it does **not** prove native runtime discovery, main-agent selection, subagent delegation, or skill execution in an independent workspace.
 - **Pending runtime portability verification:** Independent runtime portability testing of the extracted distribution workspace (`LAB-017B`) remains **pending** and will be conducted separately by the user.
 - **Release status:** Multi-Agent Lab V1.1 remains a **release candidate** pending `LAB-017B` runtime portability verification and final closure. No GitHub Release has been created.
+
+---
+
+## LAB-017B — Distribution Portability Smoke Test (Offline Audit)
+
+Factual summary of the bounded distribution portability smoke test (`017B-portability-smoke-test`) executed in an independent external workspace (`portability-workspace`) extracted from the `LAB-017A` eleven-file distribution ZIP, audited offline during `LAB-018` from persisted Antigravity CLI records without repeating or extending the run.
+
+### Execution Baseline & Recovered Metadata
+
+- **Target workspace:** Independent external `portability-workspace` extracted from the `LAB-017A` distribution archive (outside the original development repository; private absolute host paths and local conversation identifiers omitted).
+- **Tested package baseline:** `multi-agent-lab-v1.1.zip` (`11` files, `12,605` bytes, SHA-256 `e8680e656c413fdd8f2f284da62c186cab3a951fe340587f713e63eabfc29a82`), running approved default **Configuration C** (`.agents/agents/design-critic.md` with `excludeDefaultComponents: false` and `skills: [../skills/web-improvement-coach]`).
+- **Independently recovered execution metadata (two correlated conversations):**
+  - **Execution environment:** Antigravity CLI (`trajectory_source: CORTEX_TRAJECTORY_SOURCE_CLI` across both conversations). CLI version string is `NOT_AVAILABLE` in persisted records.
+  - **Primary main agent:** `lab-orchestrator` confirmed in parent trajectory metadata, bound to `portability-workspace`.
+  - **Parent-child correlation:** Confirmed across both conversations via the parent's `invoke_subagent` spawn result referencing the `design-critic` conversation and `portability-workspace`, the parent identifier recorded in `design-critic`'s trajectory metadata and `send_message` recipient field, and synchronized delivery timestamps (`2026-12-24T15:45:59Z`–`15:47:57Z`).
+  - **Model inheritance:** Confirmed — `invoke_subagent` passed `Model: "inherit"`, and every `PLANNER_RESPONSE` turn across both conversations (`4/4` `lab-orchestrator`, `3/3` `design-critic`) recorded `gemini-4-neon-high`.
+  - **Workspace inheritance:** Confirmed — `invoke_subagent` inherited the parent workspace (`portability-workspace`), matching both conversations' trajectory metadata and returned `workspaceUris`.
+
+### Portability Smoke-Test Procedure
+
+1. **Phase 1 (Native Discovery):** Confirmed native availability of all four persistent subagents, both workspace-local laboratory skills, and native delegation/communication tools without loading skills or searching external directories.
+2. **Phase 2 (Single Delegation Test):** Invoked `design-critic` once via native persistent delegation with inherited model and workspace to analyze temporary static fixtures (`tests/fixture/index.html`, `tests/fixture/style.css`), check native `web-improvement-coach` availability, read its installed `SKILL.md`, apply its procedure, and return three prioritized source-supported improvements without orchestrator skill relay.
+3. **Phase 3 (Portability Report):** Collected the subagent's report natively and returned a factual portability summary without modifying files, running shell commands, archiving results, or creating commits.
+
+### Native Discovery, Delegation & Skill Execution Evidence
+
+- **Persistent workspace subagents (`4/4`):** Confirmed in `lab-orchestrator`'s generation metadata (`<subagents>` block, `1,418` characters) listing `bug-hunter`, `design-critic`, `verifier`, and `monitor` without dynamic registration (`0` `define_subagent` calls). `design-critic` received no `<subagents>` block (`0` subagents exposed).
+- **Workspace & host-level skills (`<skills>` metadata):**
+  - **`lab-orchestrator`:** `<skills>` block present (`4,722` characters, `12` skills: both workspace-local laboratory skills `web-improvement-coach` and `minimizer` resolving inside `portability-workspace/.agents/skills/`, plus `10` host-level global skills). `lab-orchestrator` did **not** load or relay either skill.
+  - **`design-critic`:** Identical `<skills>` block (`4,722` characters, same `12` skills including `web-improvement-coach` and `minimizer` resolving inside `portability-workspace/.agents/skills/`).
+- **Delegation & native message delivery:**
+  - Exactly `1` subagent invocation occurred (`design-critic` × `1`; `bug-hunter` × `0`; `verifier` × `0`; `monitor` × `0`).
+  - `lab-orchestrator` executed `2` tool calls total (`0` errors): `1` `read_file` (`portability-workspace/docs/orchestration.md`) and `1` `invoke_subagent` (`TypeName: "design-critic"`, `Model: "inherit"`).
+  - `design-critic` executed `4` tool calls total (`0` errors): `3` `read_file` calls targeting installed `portability-workspace/.agents/skills/web-improvement-coach/SKILL.md`, `portability-workspace/tests/fixture/index.html`, and `portability-workspace/tests/fixture/style.css`, followed by `1` `send_message` call delivering its `6,899`-character report to `lab-orchestrator`.
+  - Native delivery verified: `lab-orchestrator`'s `SYSTEM_MESSAGE` (`step 6`, `7,201` characters) contained `design-critic`'s `6,899`-character report verbatim.
+- **Skill procedure application & source-only boundary:** `design-critic` returned `Status: COMPLETE` with three prioritized, source-cited improvements (`High`/`Low`, `High`/`Low`, `Medium`/`Low`) separating confirmed defects from general improvements and explicitly stating source-only limitations (no rendered screenshots, live browser rendering, computed styles, or device viewport tests). Per `LAB-018` audit scope, this verification assesses package operation and portability rather than independently re-evaluating every website finding (`verifier` was intentionally not invoked).
+- **Governance compliance:** `0` retries, `0` recursive delegations, `0` fallback `define_subagent` calls, `0` status polling calls, `0` shell commands, `0` file modifications, and `0` recorded tool calls accessing the original development repository or historical research/validation/prompt/ADR archive.
+- **Workspace vs. host-runtime distinction:** All `4` recorded `read_file` calls remained strictly within `portability-workspace`. Execution still relied on the host Antigravity CLI runtime and local app-data storage (conversation databases and transcripts), and host-level global skills (`10` user skills) and global MCP configuration (`stitch`) remained visible in runtime metadata (never invoked or accessed). No independence from the host runtime, global skill discovery, or global MCP configuration is claimed.
+
+### Concise Resource Accounting Summary
+
+Recovered offline from persisted transcripts (`PLANNER_RESPONSE` non-cumulative token counts) and SQLite `steps.metadata` timestamps (`t_db`). Provided for factual accounting only (not a comparative benchmark).
+
+| Agent / Aggregate | Input tokens | Cache-read tokens | Cache-write tokens | Output tokens | Model turns (steps) | Total tool calls | `read_file` calls | Observed elapsed (`t_tr`) | Observed elapsed (`t_db`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **`lab-orchestrator`** | `25,804` | `14,362` | `NOT_AVAILABLE` | `7,493` | `4` (`8`) | `2` | `1` | `79 s` | `117.91 s` |
+| **`design-critic`** | `19,165` | `12,928` | `NOT_AVAILABLE` | `8,968` | `3` (`8`) | `4` | `3` | `65 s` | `67.48 s` |
+| **Entire smoke-test execution (`2` conversations)** | **`44,969`** | **`27,290`** | **`NOT_AVAILABLE`** | **`16,461`** | **`7` (`16`)** | **`6`** | **`4`** | **`79 s`** | **`117.91 s`** |
+
+*Note: Token categories are kept separate and are not equated to billing or quota consumption. Because `design-critic`'s interval (`15:46:13.99Z`–`15:47:21.48Z`) overlapped with `lab-orchestrator`'s interval (`15:45:59.98Z`–`15:47:57.89Z`), overall wall-clock duration uses `lab-orchestrator`'s encompassing execution interval rather than summing durations.*
+
+### Post-Execution Integrity Verification
+
+Verified prior to any `LAB-018` documentation edits:
+
+- **Source repository preserved:** Confirmed on branch `feat/v1.1`, HEAD `b026f8c`, clean working tree.
+- **Tested ZIP integrity:** `multi-agent-lab-v1.1.zip` matched expected size (`12,605` bytes), expected SHA-256 (`e8680e656c413fdd8f2f284da62c186cab3a951fe340587f713e63eabfc29a82`), and exact `11`-file inventory; all `11` archived files matched their canonical `b026f8c` repository files byte-for-byte.
+- **Extracted workspace integrity:** All `11` extracted operational/documentation files in `portability-workspace` matched the tested ZIP byte-for-byte. Both temporary test fixtures (`tests/fixture/index.html`, `1,039` bytes; `tests/fixture/style.css`, `399` bytes) matched the canonical source repository fixtures byte-for-byte. Total workspace file count was `13` (`11` packaged files + `2` temporary fixtures), with `0` unexpected files or modifications.
+
+### Portability Verdict & Limitations
+
+- **Verdict:** **PASS (qualified bounded single-worker portability smoke test in an independent workspace on the same host)**
+- **Archived prompt:** Exact submitted runtime prompt archived verbatim in [017B-portability-smoke-test.md](prompts/017B-portability-smoke-test.md).
+- **Explicit scope limitations:** `LAB-017B` exercised single-worker delegation (`design-critic` + `web-improvement-coach`) on static HTML/CSS fixtures only and is **not** a repeat of full integrated runtime validation (`bug-hunter`, `verifier`, `monitor`, `minimizer`, and screenshot inspection were covered separately in `LAB-015`). Passing `LAB-017B` does **not** establish installation on a different physical machine, a clean user profile, a different operating system, universal Antigravity compatibility, independence from host runtime/global configuration, technical permission enforcement, headless CLI delegation, IDE-versus-CLI parity, live browser validation, autonomous monitoring, or production-grade reliability.
+
+---
+
+## LAB-018 — Final Release Closure (Static Closure & Final Package Verification)
+
+Factual summary of Multi-Agent Lab V1.1 local release closure (`018-release-closure`) on branch `feat/v1.1` from baseline `b026f8c` (clean working tree). The operational architecture remained frozen; `0` agent invocations, `0` skill executions, `0` repeated experiments, `0` operational file modifications, `0` Git history rewrites, and `0` remote Git/GitHub operations were performed.
+
+### Documentation Alignment & Prompt Archives
+
+- **Archived prompts:**
+  - Verbatim `LAB-017B` runtime prompt recovered from the primary orchestrator's recorded user input: [017B-portability-smoke-test.md](prompts/017B-portability-smoke-test.md).
+  - Complete `LAB-018` closure prompt (excluding the `LOCAL-ONLY LOOKUP APPENDIX` with omission note): [018-release-closure.md](prompts/018-release-closure.md).
+- **Final documentation alignment:** Updated `README.md` and `INSTALL.md` to reflect the completed `LAB-017B` bounded single-worker portability smoke test alongside the separate `LAB-015` integrated interactive CLI validation and `LAB-017A` static distribution checks, removing outdated statements that portability validation remained pending while preserving Configuration C as default, Configuration D as a reversible alternative, scientific neutrality, MIT attribution (`Copyright (c) 2026 Andrea Pavanello`), and all documented operational, portability, and security limitations.
+- **Preserved files:** All five agent definitions (`.agents/agents/*.md`), both skills (`.agents/skills/*/SKILL.md`), `AGENTS.md`, `docs/orchestration.md`, `LICENSE`, controlled fixtures (`tests/`), historical research/decision/review records (including the `LAB-016R` Codex independent review archive), and all previously archived prompts remain unmodified.
+
+### Final Distribution Package Inventory & Digests
+
+Because `INSTALL.md` received a documentation-only alignment update (Section 6 portability limitation wording), `multi-agent-lab-v1.1.zip` was regenerated from the final canonical eleven files while leaving the external `portability-workspace` test evidence untouched. No repeated runtime test was performed for this documentation-only `INSTALL.md` update.
+
+- **Exact eleven-file distribution inventory (`11` files; `.agents/` at archive root; `0` unintended entries):**
+  1. `AGENTS.md` (`1,328` bytes — identical to tested package)
+  2. `INSTALL.md` (`11,839` bytes — documentation-only update)
+  3. `LICENSE` (`1,073` bytes — identical to tested package)
+  4. `docs/orchestration.md` (`2,312` bytes — identical to tested package)
+  5. `.agents/agents/lab-orchestrator.md` (`1,217` bytes — identical to tested package)
+  6. `.agents/agents/bug-hunter.md` (`1,267` bytes — identical to tested package)
+  7. `.agents/agents/design-critic.md` (`1,342` bytes — identical to tested package)
+  8. `.agents/agents/verifier.md` (`1,087` bytes — identical to tested package)
+  9. `.agents/agents/monitor.md` (`1,292` bytes — identical to tested package)
+  10. `.agents/skills/web-improvement-coach/SKILL.md` (`1,400` bytes — identical to tested package)
+  11. `.agents/skills/minimizer/SKILL.md` (`1,577` bytes — identical to tested package)
+- **Tested vs. final archive measurements:**
+  - **Tested package (`LAB-017A` / `LAB-017B`):** `12,605` bytes — SHA-256 `e8680e656c413fdd8f2f284da62c186cab3a951fe340587f713e63eabfc29a82`
+  - **Final distribution package (`LAB-018`):** `12,832` bytes — SHA-256 `abcd79c3e368d575f7e89c5813e3f618655e8d8282dafac29f22be871e7ab06f`
+  - **Change scope:** Verified byte-for-byte that all nine operational files and `LICENSE` remain identical to the tested package; the final distribution ZIP differs **only** in `INSTALL.md`, and all eleven archived entries match their final committed canonical repository files byte-for-byte.
+
+### Local Release Readiness
+
+- **Closure outcome:** **PASS — Multi-Agent Lab V1.1 local release closure complete.**
+- **Publication status:** Ready for manual, user-controlled publication (branch merge, tagging, pushing, and GitHub Release creation have **not** been performed).
