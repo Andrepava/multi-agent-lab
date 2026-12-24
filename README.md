@@ -2,7 +2,7 @@
 
 A lightweight, reusable multi-agent laboratory developed as an educational exercise for the Boolean AI Web Developer course.
 
-> **Release Status:** V1.0 is locally verified. The current V1.1 configuration on this branch is a **release candidate** pending integrated runtime validation, final documentation review, and distribution verification.
+> **Release Status:** V1.0 is locally verified (Antigravity IDE). V1.1 has completed integrated runtime validation in interactive Antigravity CLI (LAB-015) and final cross-document consistency review (LAB-016), and remains a **release candidate** pending distribution packaging and portability verification (LAB-017).
 
 ## Project Overview
 
@@ -25,7 +25,7 @@ Multi-Agent Lab defines a dedicated persistent main orchestrator (`lab-orchestra
 Two reusable skills complement the agent system:
 
 - **Web Improvement Coach (`web-improvement-coach`):** proposes three practical, prioritized website improvements. In the default V1.1 configuration (Configuration C), `design-critic` declares an explicit association with `../skills/web-improvement-coach`. This explicit association reflects an architectural preference and does not imply that `design-critic` is restricted exclusively to that skill; actual skill availability and exposure depend on runtime configuration and the execution environment.
-- **Minimizer (`minimizer`):** identifies justified simplifications while preserving required behavior. It remains an independent reusable skill without an agent-specific association under the existing orchestration policy.
+- **Minimizer (`minimizer`):** identifies justified simplifications while preserving required behavior. It remains an independent reusable skill without an agent-specific association, executable directly by the orchestrator when requested under the existing orchestration policy.
 
 ## Usage
 
@@ -35,9 +35,11 @@ Operational laboratory configurations are stored under `.agents/`, governed by `
 
 ### Dedicated Orchestrator in Antigravity CLI
 
-In interactive Antigravity CLI `1.6.4`, direct selection of the dedicated main agent (`--agent lab-orchestrator`) and native single-worker delegation to `design-critic` via `invoke_subagent` have been observed.
+Select the dedicated main agent in interactive Antigravity CLI using `--agent lab-orchestrator` (for example, `agy --agent lab-orchestrator`, substituting the local CLI executable name if different).
 
-Other execution modes—including full headless/non-interactive (`print` mode) delegation after the delegation-tool configuration update, as well as full V1.1 integrated multi-agent runs across all agents and skills—have **not** been independently validated yet.
+In interactive Antigravity CLI, direct selection of `lab-orchestrator`, native discovery of all four persistent subagents, native skill discovery, and an audited integrated V1.1 run across all four subagents and both skills have been validated (LAB-015), alongside the earlier CLI `1.6.4` single-worker comparison across Configurations A–D (LAB-013).
+
+Other execution modes—including full headless/non-interactive (`print` mode) CLI delegation and V1.1 IDE-versus-CLI parity—have **not** been independently validated yet.
 
 ### Example Requests
 
@@ -94,18 +96,21 @@ The laboratory uses procedural governance constraints:
 
 These procedural constraints reduce unnecessary execution but do not constitute a guaranteed token budget.
 
-Permission and tool boundaries distinguish four separate layers:
+Permission and tool boundaries distinguish five separate layers:
 
-1. **Procedural restrictions:** Governance and read-only rules defined in `AGENTS.md`, `docs/orchestration.md`, and each agent's Markdown instructions.
-2. **Declared tools:** Frontmatter `tools` lists in `.agents/agents/*.md`.
-3. **Observed runtime tool exposure:** In LAB-013 CLI `1.6.4` runs, recovered tool declarations for `design-critic` did not include write, edit, command, or delegation tools, while four auxiliary runtime/MCP tools (`manage_task`, `call_mcp_tool`, `list_resources`, `read_resource`) appeared outside its explicit `tools` list under both `excludeDefaultComponents: true` and `false`.
-4. **Verified tool usage:** Across observed runs, subagents invoked only allowlisted tools (`read_file`, `send_message`).
+1. **Procedural governance:** Governance and read-only rules defined in [AGENTS.md](AGENTS.md), [docs/orchestration.md](docs/orchestration.md), and each agent's Markdown instructions.
+2. **Frontmatter declarations:** Explicit frontmatter `tools` lists in `.agents/agents/*.md`.
+3. **Observed runtime tool exposure:** In both LAB-013 (CLI `1.6.4` `design-critic` runs) and LAB-015 (integrated interactive CLI run across all five agents), recovered runtime tool declarations omitted write, edit, command, and subagent-delegation tools for all subagents (and omitted `read_file` for `monitor`), while four auxiliary runtime/MCP tools (`manage_task`, `call_mcp_tool`, `list_resources`, `read_resource`) appeared outside explicit frontmatter `tools` lists under both `excludeDefaultComponents: true` and `false`.
+4. **Verified tool usage:** Across observed runs, agents invoked only allowlisted tools (`read_file` and `invoke_subagent` for `lab-orchestrator`; `read_file` and `send_message` for `bug-hunter`, `design-critic`, and `verifier`; `send_message` only for `monitor`), and the four auxiliary runtime/MCP tools were never invoked.
+5. **Technical permission enforcement:** Not tested and not claimed.
 
-The laboratory does **not** claim exclusive runtime tool allowlist enforcement. Observing auxiliary runtime/MCP tool declarations is neither proof of unrestricted permissions nor proof of a security vulnerability, and no adversarial permission-enforcement testing has been performed.
+Multi-Agent Lab is **not** a security sandbox. Procedural compliance and observed tool exposure do **not** demonstrate technical read-only enforcement or exclusive runtime tool allowlist enforcement. Observing auxiliary runtime/MCP tool declarations is neither proof of unrestricted permissions nor proof of a security vulnerability, and no adversarial permission-enforcement testing has been performed.
 
 ## Validation
 
-### Historical V1.0 Validation
+Historical V1.0 IDE validation and V1.1 interactive CLI validation were executed in different runtime environments and are **not** interchangeable validation baselines.
+
+### Historical V1.0 Validation (Antigravity IDE)
 
 V1.0 was tested in the Antigravity IDE against a controlled HTML/CSS fixture (`tests/fixture/`) containing intentional defects and simplification opportunities:
 
@@ -113,23 +118,28 @@ V1.0 was tested in the Antigravity IDE against a controlled HTML/CSS fixture (`t
 - `verifier` rejected an intentionally false claim, `design-critic` accessed rendered screenshot evidence (`tests/fixture-render.png`), and `monitor` validation used a simulated communication anomaly.
 - Fresh-session native discovery of the four V1.0 subagents and two skills was verified in LAB-009.
 
-### V1.1 Release-Candidate Status
+### V1.1 Interactive CLI Validation & Release-Candidate Status
 
-V1.1 adds `lab-orchestrator` and adopts Configuration C as the default `design-critic` skill configuration. Interactive Antigravity CLI `1.6.4` selection of `lab-orchestrator`, single-worker delegation to `design-critic`, and the four-configuration skill-discovery comparison (Configurations A–D) have been recorded; full V1.1 integrated runtime validation, final documentation review, and distribution verification remain pending.
+V1.1 adds `lab-orchestrator` and adopts Configuration C as the default `design-critic` skill configuration. Following the four-configuration CLI `1.6.4` skill-discovery study (LAB-013), an integrated read-only V1.1 validation run (`LAB-015A`) and independent offline evidence audit (`LAB-015B`) were completed in interactive Antigravity CLI:
 
-Detailed validation records are available in `docs/validation.md`.
+- **Native discovery and selection:** Direct CLI selection of `lab-orchestrator`, native discovery of all four persistent subagents (`bug-hunter`, `design-critic`, `verifier`, `monitor`), and native workspace skill discovery were confirmed.
+- **Integrated delegation and communication:** Exactly `4` subagent invocations (`1×` each) and `2` skill executions completed with independent parallel worker execution (`bug-hunter` and `design-critic`), native inter-agent message delivery, preserved fixture integrity, and zero retries, recursive delegations, repeated polling, shell commands, or file modifications.
+- **Skills, verification, and simulated monitoring:** `design-critic` natively discovered, read, and applied `web-improvement-coach` with rendered screenshot access (`tests/fixture-render.png`); `lab-orchestrator` executed `minimizer` directly without delegation; `verifier` independently checked worker claims and rejected the false viewport `<meta>` claim; and `monitor` diagnosed an explicitly simulated communication anomaly without intervention.
+- **Audited qualifications:** The independent `LAB-015B` audit documented two minor discrepancies: `verifier` (and uncritically the preliminary `LAB-015A` report) named `"Firefox Responsive Design Mode"` without qualifying it as a visual inference from toolbar chrome, and `bug-hunter` used imprecise CSS inheritance phrasing in one contrast note (caught by `verifier`).
+
+V1.1 remains a **release candidate** pending distribution packaging and portability verification (LAB-017). Detailed validation records and the cross-document consistency review are available in [docs/validation.md](docs/validation.md) and [docs/reviews/016-final-consistency-review.md](docs/reviews/016-final-consistency-review.md).
 
 ## Limitations
 
-- Portability of agent definitions depends on the target platform's configuration schema and native delegation capabilities.
+- Portability of agent definitions depends on the target platform's configuration schema and native delegation capabilities; third-party distribution portability remains unverified pending LAB-017.
 - The skills follow the portable Agent Skills format.
-- Monitor provides on-demand diagnosis, not autonomous background monitoring.
-- The laboratory does not implement a custom execution engine.
-- Static and screenshot-based analysis do not replace live browser testing.
-- Tool restrictions were observed during normal execution and were not adversarially tested for exclusive enforcement.
-- Full headless/non-interactive CLI delegation and full V1.1 integrated runs have not yet been independently validated.
+- Monitor provides on-demand diagnosis from supplied evidence only; autonomous live anomaly detection and actual stalled-agent recovery are **not** tested or implemented.
+- The laboratory does not implement a custom execution engine and is **not** a security sandbox.
+- Static source and screenshot-based analysis do not replace live browser interaction and runtime DOM verification.
+- Tool restrictions were observed during normal execution only; adversarial permission enforcement and technical read-only enforcement have **not** been tested.
+- Full headless/non-interactive CLI delegation and V1.1 IDE-versus-CLI parity have **not** been independently validated.
+- Production-grade reliability is **not** tested or claimed; successful controlled tests do not guarantee correctness on arbitrary websites.
 - Multi-agent execution can consume considerably more resources than a single-agent conversation.
-- Successful controlled tests do not guarantee correctness on arbitrary websites.
 
 ## Repository Structure
 
@@ -137,17 +147,18 @@ Detailed validation records are available in `docs/validation.md`.
 
 - `.agents/agents/` — persistent main orchestrator and subagent definitions.
 - `.agents/skills/` — reusable skill definitions (`web-improvement-coach`, `minimizer`).
-- `AGENTS.md` — common operational governance rules.
-- `docs/orchestration.md` — bounded coordination protocol.
+- [AGENTS.md](AGENTS.md) — common operational governance rules.
+- [docs/orchestration.md](docs/orchestration.md) — bounded coordination protocol.
 
 ### Research, Validation, and Development Records
 
 Interested readers can inspect the historical project archive (not required during normal laboratory execution):
 
-- `docs/decisions/001-v1.1-default-configuration.md` — Architectural Decision Record for V1.1 default configuration and future distribution split.
-- `docs/experiments/skill-discovery-study.md` — comparative 2×2 skill-discovery study across Configurations A–D.
-- `docs/test-plan.md` — controlled validation protocol.
-- `docs/validation.md` — chronological validation records.
+- [docs/decisions/001-v1.1-default-configuration.md](docs/decisions/001-v1.1-default-configuration.md) — Architectural Decision Record for V1.1 default configuration and future distribution split.
+- [docs/experiments/skill-discovery-study.md](docs/experiments/skill-discovery-study.md) — comparative 2×2 skill-discovery study across Configurations A–D.
+- [docs/reviews/016-final-consistency-review.md](docs/reviews/016-final-consistency-review.md) — LAB-016 cross-document consistency review and distribution dependency inventory.
+- [docs/test-plan.md](docs/test-plan.md) — controlled V1.0 validation protocol.
+- [docs/validation.md](docs/validation.md) — chronological validation records.
 - `docs/prompts/` — archived historical development prompts.
 - `tests/` — controlled website fixture and screenshot evidence.
 
