@@ -224,4 +224,26 @@ Factual record of observed local CLI behavior after LAB-010 and the static-only 
 - **Static validation result:** **PASS (static only)** — YAML frontmatter and preserved instruction body verified in `.agents/agents/lab-orchestrator.md`; all four relative agent paths (`./bug-hunter.md`, `./design-critic.md`, `./verifier.md`, `./monitor.md`) resolve to existing files in `.agents/agents/`; prompt archived in `docs/prompts/011-explicit-agent-dependencies.md`; all V1.0 subagents, skills, governance rules, orchestration protocol, and test fixture remain unmodified.
 - **Execution boundaries observed:** `0` agent invocations, `0` skill associations, `0` tool permission changes, `0` external dependencies, `0` global configuration changes, and `0` remote Git operations.
 
+---
+
+## LAB-011R2 — Explicit Orchestrator Tools (Provisional Compatibility Hypothesis)
+
+Factual record of observed CLI test results after LAB-011R1 and the static-only `011R2-orchestrator-tools` update on branch `feat/v1.1` (from HEAD `af006b8`).
+
+### Observed CLI Runtime Results
+
+- **LAB-011R1 outcome:** Explicit `agents` dependencies did **not** resolve blocked subagent delegation in the custom main agent (`lab-orchestrator`).
+- **Default interactive Antigravity CLI `1.6.4` baseline:** In the default interactive Antigravity CLI `1.6.4` session, `invoke_subagent` and `manage_subagents` were exposed and all four persistent workspace subagents (`bug-hunter`, `design-critic`, `verifier`, `monitor`) were discovered.
+
+### Provisional Compatibility Hypothesis
+
+- **Change applied:** Added only the frontmatter `tools` list (`read_file`, `invoke_subagent`, `manage_subagents`, `send_message`) to `.agents/agents/lab-orchestrator.md`, preserving the existing `agents` dependencies, instruction body, and all other configuration.
+- **Status:** The explicit tool list is a **provisional compatibility hypothesis** based on observed native tool identifiers. Runtime enforcement and successful delegation are **not** claimed until verified in live CLI testing.
+
+### Static Validation & Boundaries
+
+- **Static validation result:** **PASS (static only)** — YAML frontmatter and preserved instruction body verified in `.agents/agents/lab-orchestrator.md`; prompt archived in `docs/prompts/011R2-orchestrator-tools.md`; all V1.0 subagents, skills, governance rules, orchestration protocol, and test fixture remain unmodified.
+- **Execution boundaries observed:** `0` agent invocations, `0` skill associations, `0` global settings changes, `0` external dependencies, and `0` remote Git operations.
+
+
 

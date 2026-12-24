@@ -8,6 +8,11 @@ agents:
   - ./design-critic.md
   - ./verifier.md
   - ./monitor.md
+tools:
+  - read_file
+  - invoke_subagent
+  - manage_subagents
+  - send_message
 ---
 
 # Responsibility
