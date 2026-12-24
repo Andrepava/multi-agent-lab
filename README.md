@@ -2,7 +2,7 @@
 
 A lightweight, reusable multi-agent laboratory developed as an educational exercise for the Boolean AI Web Developer course.
 
-> **Release Status:** V1.0 is locally verified (Antigravity IDE). V1.1 has completed integrated runtime validation in interactive Antigravity CLI (LAB-015) and final cross-document consistency review (LAB-016), and remains a **release candidate** pending distribution packaging and portability verification (LAB-017).
+> **Release Status:** V1.0 is locally verified (Antigravity IDE). V1.1 has completed integrated runtime validation in interactive Antigravity CLI (LAB-015), internal and independent static reviews (LAB-016 / LAB-016R), and release distribution preparation (LAB-017A), and remains a **release candidate** pending runtime portability verification and final closure.
 
 ## Project Overview
 
@@ -51,7 +51,7 @@ Other execution modes—including full headless/non-interactive (`print` mode) C
 
 The orchestrator activates only the components required by the task.
 
-For reuse in another project, transfer the relevant operational configurations and merge the governance instructions with existing project rules. Do not overwrite existing project instructions indiscriminately.
+For installing the lightweight Multi-Agent Lab V1.1 distribution package into another project workspace, checking conflicts, verifying discovery, and removing the laboratory cleanly, see [INSTALL.md](INSTALL.md). Do not overwrite existing project instructions indiscriminately.
 
 ## Configuration Options (Configuration C vs. Configuration D)
 
@@ -116,7 +116,7 @@ V1.0 was tested in the Antigravity IDE against a controlled HTML/CSS fixture (`t
 
 - All four V1.0 subagents (`bug-hunter`, `design-critic`, `verifier`, `monitor`) and both skills (`web-improvement-coach`, `minimizer`) passed their respective V1.0 functional validation scenarios.
 - `verifier` rejected an intentionally false claim, `design-critic` accessed rendered screenshot evidence (`tests/fixture-render.png`), and `monitor` validation used a simulated communication anomaly.
-- Fresh-session native discovery of the four V1.0 subagents and two skills was verified in LAB-009.
+- The functional validation runs (`LAB-007` and `LAB-008`) executed in continuing sessions; cold fresh-session native discovery of the four V1.0 subagents and two skills was verified separately and subsequently in `LAB-009` (without re-executing agents or skills). Integrated V1.0 execution and cold discovery were therefore not demonstrated within the same session.
 
 ### V1.1 Interactive CLI Validation & Release-Candidate Status
 
@@ -127,7 +127,7 @@ V1.1 adds `lab-orchestrator` and adopts Configuration C as the default `design-c
 - **Skills, verification, and simulated monitoring:** `design-critic` natively discovered, read, and applied `web-improvement-coach` with rendered screenshot access (`tests/fixture-render.png`); `lab-orchestrator` executed `minimizer` directly without delegation; `verifier` independently checked worker claims and rejected the false viewport `<meta>` claim; and `monitor` diagnosed an explicitly simulated communication anomaly without intervention.
 - **Audited qualifications:** The independent `LAB-015B` audit documented two minor discrepancies: `verifier` (and uncritically the preliminary `LAB-015A` report) named `"Firefox Responsive Design Mode"` without qualifying it as a visual inference from toolbar chrome, and `bug-hunter` used imprecise CSS inheritance phrasing in one contrast note (caught by `verifier`).
 
-V1.1 remains a **release candidate** pending distribution packaging and portability verification (LAB-017). Detailed validation records and the cross-document consistency review are available in [docs/validation.md](docs/validation.md) and [docs/reviews/016-final-consistency-review.md](docs/reviews/016-final-consistency-review.md).
+V1.1 remains a **release candidate** pending independent runtime portability verification of the distribution package and final closure. Detailed validation records and static reviews are available in [docs/validation.md](docs/validation.md), [docs/reviews/016-final-consistency-review.md](docs/reviews/016-final-consistency-review.md), and [docs/reviews/016R-independent-review.md](docs/reviews/016R-independent-review.md).
 
 ## Limitations
 
@@ -149,6 +149,8 @@ V1.1 remains a **release candidate** pending distribution packaging and portabil
 - `.agents/skills/` — reusable skill definitions (`web-improvement-coach`, `minimizer`).
 - [AGENTS.md](AGENTS.md) — common operational governance rules.
 - [docs/orchestration.md](docs/orchestration.md) — bounded coordination protocol.
+- [INSTALL.md](INSTALL.md) — standalone installation, discovery, configuration, and removal guide.
+- [LICENSE](LICENSE) — MIT License.
 
 ### Research, Validation, and Development Records
 
@@ -157,6 +159,7 @@ Interested readers can inspect the historical project archive (not required duri
 - [docs/decisions/001-v1.1-default-configuration.md](docs/decisions/001-v1.1-default-configuration.md) — Architectural Decision Record for V1.1 default configuration and future distribution split.
 - [docs/experiments/skill-discovery-study.md](docs/experiments/skill-discovery-study.md) — comparative 2×2 skill-discovery study across Configurations A–D.
 - [docs/reviews/016-final-consistency-review.md](docs/reviews/016-final-consistency-review.md) — LAB-016 cross-document consistency review and distribution dependency inventory.
+- [docs/reviews/016R-independent-review.md](docs/reviews/016R-independent-review.md) — LAB-016R independent technical review (Codex CLI).
 - [docs/test-plan.md](docs/test-plan.md) — controlled V1.0 validation protocol.
 - [docs/validation.md](docs/validation.md) — chronological validation records.
 - `docs/prompts/` — archived historical development prompts.
@@ -167,3 +170,7 @@ Interested readers can inspect the historical project archive (not required duri
 This project was developed collaboratively using AI-assisted development, with human supervision, explicit scope boundaries, progressive technical validation, and Conventional Commits.
 
 Its purpose is educational experimentation with multi-agent systems, not unrestricted autonomous software development.
+
+## License
+
+Multi-Agent Lab is licensed under the MIT License — Copyright (c) 2026 Andrea Pavanello. See [LICENSE](LICENSE) for the complete license text.

@@ -52,10 +52,10 @@ Factual summary from the `002-persistent-discovery-validation` test.
 - **Native discovery:** Confirmed. `persistence-probe` was natively registered in the session's available subagents list with description `"Temporary diagnostic agent for native workspace discovery testing."` prior to invocation.
 - **Invocation:** Single native `invoke_subagent` call (`TypeName: "persistence-probe"`, `Role: "Persistence Probe"`, `Prompt: "Execute your diagnostic responsibility."`).
 - **Separate session verification:** Confirmed.
-  - Parent conversation ID: `abc358ce-a814-4913-97a5-672ea9452ffe`
-  - Subagent conversation ID: `07e8a978-52f6-4d4c-8739-d66003b3cad3`
+  - Parent conversation: `[anonymized-parent-conversation]` *(original local identifier anonymized under LAB-017A authorized exception)*
+  - Persistence-probe subagent conversation: `[anonymized-persistence-probe-subagent-conversation]` *(original local identifier anonymized under LAB-017A authorized exception)*
   - Subagent transcript: persisted independently with 4 steps (`step_index` 0–3, `2026-12-23T01:10:15Z` to `2026-12-23T01:10:20Z`), independent token accounting, and an outbound `send_message` call to the parent.
-- **Exact returned message:** `LAB_PERSISTENCE_7F3A_OK` (received asynchronously via high-priority `SYSTEM_MESSAGE` from `07e8a978-52f6-4d4c-8739-d66003b3cad3` at `2026-12-23T01:10:20Z`).
+- **Exact returned message:** `LAB_PERSISTENCE_7F3A_OK` (received asynchronously via high-priority `SYSTEM_MESSAGE` from `[anonymized-persistence-probe-subagent-conversation]` at `2026-12-23T01:10:20Z`).
 - **Observable execution state:** `manage_subagents` (`Action: "list"`) reported 1 active direct subagent (`type: "persistence-probe"`, `role: "Persistence Probe"`, `state: "idle"`, `lastStepTime: "2026-12-23T01:10:20Z"`). Because execution completed in ~5 seconds, no intermediate `running` state was sampled.
 - **Result:** **PASS**
 - **Remaining uncertainties:**
@@ -546,3 +546,81 @@ Factual summary of the repository-wide V1.1 cross-document consistency review (`
 - **Distribution dependencies & license status:** Confirmed the self-contained `9`-file operational dependency chain (`.agents/agents/*.md`, `.agents/skills/*/SKILL.md`, `AGENTS.md`, `docs/orchestration.md`) requires no historical or research files and no additional dependencies; recorded factually that no `LICENSE` file or explicit reuse terms exist in the repository.
 - **Historical hygiene note (non-blocking):** Noted two pre-existing V1.0 `LAB-002` conversation UUIDs in historical `docs/validation.md` (lines 55–58, originally committed in `fac77a8`); preserved unchanged per append-only historical-integrity rules (`docs/validation.md` is excluded from the lightweight operational distribution package; zero conversation IDs appear in any V1.1 or operational file).
 - **Release status:** Multi-Agent Lab V1.1 remains a **release candidate** pending `LAB-017` lightweight distribution packaging and portability verification.
+
+---
+
+## LAB-017A — Release Preparation and Distribution Packaging (Static Packaging Validation)
+
+Factual summary of documentary remediation, licensing, installation guide creation, and lightweight V1.1 distribution packaging (`017A-distribution-preparation`) on branch `feat/v1.1` from baseline `a21acd5` (clean working tree). The operational architecture remained frozen; `0` agent invocations, `0` skill executions, `0` repeated experiments, `0` operational configuration modifications, `0` Git history rewrites, and `0` remote Git operations were performed.
+
+### Independent Review Archive & Approved Decisions
+
+- **Independent review archived verbatim:**
+  - User prompt: [016R-independent-review.md](prompts/016R-independent-review.md)
+  - Final Codex CLI review report (`READY_WITH_CONDITIONS`; `0` BLOCKING, `2` MAJOR, `4` MINOR, `1` OPTIONAL): [016R-independent-review.md](reviews/016R-independent-review.md)
+  - LAB-017A task prompt archived verbatim: [017A-distribution-preparation.md](prompts/017A-distribution-preparation.md)
+- **User-approved release-preparation decisions recorded:**
+  - Accepted `LAB016R-01` through `LAB016R-06` as documentary remediation findings.
+  - Preserved `LAB016R-07` as an optional future governance clarification without implementing it.
+  - Authorized narrow anonymization of historical local conversation identifiers in current tracked documentation while preserving existing Git history without rewriting.
+  - Adopted the standard MIT License with exact attribution `Copyright (c) 2026 Andrea Pavanello`.
+  - Authorized generation of the lightweight V1.1 distribution ZIP (`multi-agent-lab-v1.1.zip`) and preparation of an external portability workspace for separate user runtime testing (`LAB-017B`).
+
+### Disposition of LAB-016R Findings (`LAB016R-01` through `LAB016R-07`)
+
+| Finding | Severity | Disposition | Summary of Action |
+| --- | --- | --- | --- |
+| **`LAB016R-01`** | MAJOR | **Implemented (additive)** | Added a prominent post-study interpretive clarification to [skill-discovery-study.md](experiments/skill-discovery-study.md) separating measured token/elapsed-time differences, observed turn-to-turn correlations, hypothesized explanations (generation variability, cache eviction/TTL), and unverified causal mechanisms, explicitly stating that `n = 1` does not establish a definitive stochastic mechanism, proven cache eviction/TTL, repeatability of observed resource differences, or a causal efficiency advantage of Configuration C or D. All historical tables, measurements, configuration matrix, and original analysis were preserved verbatim. |
+| **`LAB016R-02`** | MAJOR | **Implemented (authorized narrow exception)** | Anonymized the two historical `LAB-002` local conversation identifiers in `docs/validation.md` using neutral labels (`[anonymized-parent-conversation]` and `[anonymized-persistence-probe-subagent-conversation]`), preserving all evidence of distinct session execution, message delivery, state transitions, timestamps, and token accounting. See exception and Git-history notice below. |
+| **`LAB016R-03`** | MINOR | **Implemented** | Updated the V1.0 validation summary in `README.md` to clarify that `LAB-007` and `LAB-008` ran in continuing sessions and that cold fresh-session native discovery was verified separately and subsequently in `LAB-009`, preserving existing functional `PASS` outcomes without implying single-session integrated cold discovery. |
+| **`LAB016R-04`** | MINOR | **Implemented (archive clarification)** | Recorded clarification below: the historical `LAB-015` table heading `Combined subagents (4 workers)` is terminologically imprecise; the aggregate comprises **four subagents** (**two workers**: `bug-hunter` and `design-critic`; **one verifier**: `verifier`; **one monitor**: `monitor`). Original invocation counts, token measurements (`65,238` input / `29,044` cache-read / `30,246` output), and totals remain accurate and unmodified. |
+| **`LAB016R-05`** | MINOR | **Implemented (additive)** | Added clarification to [skill-discovery-study.md](experiments/skill-discovery-study.md) noting that V1.0 `monitor` explicitly declared `send_message` only (`tools: [send_message]`) while `bug-hunter`, `design-critic`, and `verifier` declared `read_file` and `send_message`, distinguishing declared frontmatter tools from observed runtime tool exposure without modifying any agent definition. |
+| **`LAB016R-06`** | MINOR | **Implemented (additive)** | Added clarification to [skill-discovery-study.md](experiments/skill-discovery-study.md) distinguishing absence of explicit custom `:hover` and `:focus-visible` declarations in `tests/fixture/style.css` from browser-provided default interactive states and visible link underlining in `tests/fixture-render.png`, keeping live browser interaction explicitly unverified. |
+| **`LAB016R-07`** | OPTIONAL | **Acknowledged (not implemented)** | Preserved as an optional future clarification separating numeric delegation budgets from permanent behavioral constraints; `AGENTS.md`, `docs/orchestration.md`, and existing governance limits remain unchanged. |
+
+### Authorized Historical Anonymization Exception & Git History Preservation (`LAB016R-02`)
+
+- **Narrow exception to append-only policy:** The replacement of the two historical local conversation identifiers in the `LAB-002` section of `docs/validation.md` is an explicitly user-authorized narrow exception to the repository's historical append-only policy. Only the raw identifier strings were replaced with consistent neutral labels; all substantive runtime evidence was preserved, the original identifiers are not reproduced elsewhere, and they are **not** characterized as credentials without supporting evidence.
+- **Current tracked documentation verified:** Scanning all current tracked repository files confirmed `0` remaining conversation UUIDs.
+- **Git history preserved intact:** Existing Git history was preserved without rewriting (no commit amendment, rebasing, `filter-branch`/`filter-repo`, force pushes, or remote operations). Because the historical identifiers originated in the previously committed V1.0 history (`fac77a8`), they may remain accessible through historical commit versions; current-file anonymization does **not** remove them from prior Git commits. Existing Git author and committer metadata is outside the scope of this remediation and was not modified.
+
+### Worker Terminology Clarification (`LAB016R-04`)
+
+- In the historical `LAB-015` quantitative resource table above, the aggregate row labeled `Combined subagents (4 workers)` refers to **four subagents**: two workers (`bug-hunter`, `design-critic`), one verifier (`verifier`), and one monitor (`monitor`). The heading `4 workers` is terminologically imprecise; all original invocation counts (`4` subagent invocations total, `2` worker invocations within the protocol budget), token measurements, turn/step counts, and tool counts remain correct and unchanged.
+
+### Licensing & Installation Guide
+
+- **MIT License:** Created root `LICENSE` containing the complete standard MIT License text (SPDX identifier `MIT`) with exact attribution `Copyright (c) 2026 Andrea Pavanello`. Added a concise MIT license reference and relative `LICENSE` link to `README.md`. The authorized copyright-holder name is intentional public attribution.
+- **Canonical Installation Guide:** Created root `INSTALL.md` for third-party users without relying on excluded research archives, covering prerequisites and portability boundaries, conflict-checked non-destructive installation (preserving existing `AGENTS.md`, `.agents/`, and destination-project `LICENSE`), initial Antigravity CLI discovery (`agy agents`, `agy --agent lab-orchestrator`, non-`PATH` Windows PowerShell example), read-only usage examples and resource warning, Configuration C default with reversible Configuration D instructions, usage limitations (explicitly distinguishing audited source-repo validation from pending package portability verification), non-destructive removal, and MIT license attribution. Linked `INSTALL.md` from `README.md`.
+
+### Lightweight Distribution Package & Static Packaging Validation
+
+- **Output location:** Generated outside the source Git repository in an adjacent distribution directory (`multi-agent-lab-v1.1-distribution/multi-agent-lab-v1.1.zip`), alongside a separate extracted portability workspace (`multi-agent-lab-v1.1-distribution/portability-workspace`). Private absolute host paths are intentionally omitted from tracked documentation.
+- **Exact ZIP inventory (`11` files; `0` unintended entries; `.agents/` at archive root; no enclosing directory):**
+  1. `AGENTS.md`
+  2. `INSTALL.md`
+  3. `LICENSE`
+  4. `docs/orchestration.md`
+  5. `.agents/agents/lab-orchestrator.md`
+  6. `.agents/agents/bug-hunter.md`
+  7. `.agents/agents/design-critic.md`
+  8. `.agents/agents/verifier.md`
+  9. `.agents/agents/monitor.md`
+  10. `.agents/skills/web-improvement-coach/SKILL.md`
+  11. `.agents/skills/minimizer/SKILL.md`
+- **Package measurements:**
+  - **Archived file count:** `11`
+  - **ZIP file size:** `12,605` bytes
+  - **ZIP SHA-256:** `e8680e656c413fdd8f2f284da62c186cab3a951fe340587f713e63eabfc29a82`
+- **Static packaging validation outcome:** **PASS (static packaging and extraction validation only)**
+  - Verified exact 11-file archive inventory, presence of `.agents/` at archive root, safe relative paths, and absence of `.git`, `README.md`, historical prompts, research studies, validation archives, review reports, ADRs, fixtures, screenshots, logs, temporary files, or additional dependencies.
+  - Extracted cleanly into the separate external `portability-workspace` directory (verified outside the source Git repository) and confirmed **byte-for-byte equivalence** between all 11 archived files, all 11 extracted files, and their 11 canonical source files (including `LICENSE` and `INSTALL.md`).
+  - Verified inside the extracted workspace that all four `lab-orchestrator.md` relative agent references (`./bug-hunter.md`, `./design-critic.md`, `./verifier.md`, `./monitor.md`) and `design-critic.md`'s relative skill reference (`../skills/web-improvement-coach` containing `SKILL.md`) resolve to packaged files, with zero links or dependencies referencing excluded research documentation and zero unintended sensitive information.
+  - Checked ancestor/global customization roots (read-only, unmodified): no ancestor `.git`, `AGENTS.md`, `GEMINI.md`, or `.agents/` exists in intermediate parent directories; user-home-level `~/.agents/skills/` and `~/.gemini/` are present on the host without any agent or skill name collisions with Multi-Agent Lab components.
+  - After verifying extracted package contents, copied temporary test inputs (`tests/fixture/index.html` and `tests/fixture/style.css`) into the separate `portability-workspace` only, verified both files remain excluded from `multi-agent-lab-v1.1.zip`, and confirmed the source repository fixtures remain unmodified.
+
+### Static vs. Runtime Validation Distinction & Release Status
+
+- **Static validation only:** Passing static packaging and extraction checks confirms archive contents, relative path structure, and byte-for-byte file integrity only; it does **not** prove native runtime discovery, main-agent selection, subagent delegation, or skill execution in an independent workspace.
+- **Pending runtime portability verification:** Independent runtime portability testing of the extracted distribution workspace (`LAB-017B`) remains **pending** and will be conducted separately by the user.
+- **Release status:** Multi-Agent Lab V1.1 remains a **release candidate** pending `LAB-017B` runtime portability verification and final closure. No GitHub Release has been created.

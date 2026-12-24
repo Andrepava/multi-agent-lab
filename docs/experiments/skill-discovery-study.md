@@ -8,6 +8,24 @@ This document is an exploratory empirical analysis based on already completed ex
 
 ---
 
+> **Interpretive Clarifications (Post-Study Review Addendum — LAB-016R / LAB-017A):**
+> The original study text, configuration matrix, quantitative tables, and historical analysis below are preserved verbatim as an archival record. Readers inspecting this study independently should apply the following explicit clarifications:
+>
+> 1. **Causal Scope and Single-Run Limits (`LAB016R-01`):**
+>    - **Measured differences:** Subagent D recorded `+3,540` more Turn 2 `output_tokens`, `+3,539` more Turn 3 `input_tokens`, and `+31 s` (`t_tr`) / `+31.58 s` (`t_db`) longer elapsed time than Subagent C; Parent D recorded `+8,856` more `input_tokens` and `-9,036` fewer `cache_read_tokens` than Parent C.
+>    - **Observed correlations between model turns:** Larger Turn 2 output in Subagent D coincided with larger uncached Turn 3 input (`3,539 / 3,631 = 97.47%` of the subagent input gap) and with a longer parent idle interval (`~69.1 s` vs. `~38.6 s`) preceding Parent D's Turn 4 `cache_read_tokens: 0` reading.
+>    - **Hypothesized explanations:** Stochastic variation in non-visible generation/reasoning length, direct downstream token propagation, and prefix-cache eviction or TTL expiration are *plausible interpretive hypotheses*, not verified mechanisms.
+>    - **Unverified causal mechanisms:** With `n = 1` execution per configuration, this study does **not** establish: (a) a definitive stochastic generation mechanism, (b) a proven cache eviction or TTL mechanism, (c) repeatability of observed resource differences or initial-prompt overhead (including the historical phrasing *"repeatable initial-prompt overhead"* in Section 14, which reflects two unreplicated comparisons in one workstation environment), or (d) any causal efficiency advantage of Configuration C or Configuration D.
+> 2. **Historical V1.0 Monitor Frontmatter Tools (`LAB016R-05`):**
+>    - Section 2 summarizes V1.0 subagent frontmatter allowlists generally as `read_file` and `send_message`. More precisely, in both V1.0 and V1.1, `monitor` explicitly declared `send_message` **only** (`tools: [send_message]`), whereas the other three V1.0 subagents (`bug-hunter`, `design-critic`, `verifier`) declared `read_file` and `send_message`.
+>    - Frontmatter `tools` declarations must be distinguished from observed runtime tool exposure (where auxiliary runtime/MCP tools also appeared outside frontmatter lists, while `read_file` remained absent for `monitor`) and from technical permission enforcement (untested).
+> 3. **CSS Link State Observations (`LAB016R-06`):**
+>    - Section 13 summarizes worker findings citing *"missing link differentiation and `:hover`/`:focus-visible` states."* Static inspection of `tests/fixture/style.css` establishes only the **absence of explicit custom `:hover` and `:focus-visible` CSS declarations** in the inspected stylesheet.
+>    - It does **not** establish the absence of **browser-provided default interactive states** (such as default user-agent focus outlines or pointer feedback), and the existing rendered screenshot (`tests/fixture-render.png`, excluded from LAB-013's source-only runs) shows **visible link underlining**.
+>    - Absence of custom CSS rules must not be interpreted as verified absence of interactive feedback; live browser interaction behavior remains **unverified**.
+
+---
+
 ## 2. Background and Motivation
 
 Multi-Agent Lab V1.0 validated persistent workspace subagents (`.agents/agents/*.md`) and workspace skills (`.agents/skills/*/SKILL.md`) in the Antigravity IDE, where skills were executed directly by the primary agent and subagents ran with `excludeDefaultComponents: true` and minimal frontmatter `tools` allowlists (`read_file`, `send_message`).
