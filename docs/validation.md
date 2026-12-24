@@ -316,6 +316,44 @@ Factual record of observed Configuration C runtime results and static setup of C
 - **Static validation result:** **PASS (static only)** — removal of `skills` field and preservation of `excludeDefaultComponents: false`, `tools`, `commandExecutionPolicy`, and instruction body verified in `.agents/agents/design-critic.md`; prompt archived verbatim in `docs/prompts/012D-skill-association-control.md`; no other operational configuration modified.
 - **Execution boundaries observed:** `0` agent invocations, `0` other configuration changes, `0` external dependencies, `0` global settings changes, and `0` remote Git operations.
 
+---
+
+## LAB-013 — Skill Discovery Experiments & Comparative Measurements
+
+Factual record of the Configuration D runtime outcome, consolidated 2×2 experimental matrix, and offline evidence recovery across Configurations A–D on branch `feat/v1.1` (baseline HEAD `8131b57`, no repeated experiments).
+
+### Established CLI Delegation Outcome
+
+- **Native CLI delegation:** **PASS (4/4 configurations)** — under Antigravity CLI `1.6.4` interactive mode with the explicit `tools` allowlist added in LAB-011R2 (`read_file`, `invoke_subagent`, `manage_subagents`, `send_message`), `lab-orchestrator` successfully delegated one task per run to `design-critic` via `invoke_subagent` with `Model: inherit` (`gemini-4-neon-high` recorded on every model turn across all 4 parent and 4 subagent sessions).
+- **Execution discipline observed:** Every run executed exactly `1` subagent invocation, `0` retries, `0` recursive delegations, `0` fixture modifications, and `0` primary-agent skill loads.
+
+### Configuration D Final Runtime Outcome
+
+- **Configuration:** `.agents/agents/design-critic.md` with `excludeDefaultComponents: false` and no explicit `skills` frontmatter entry (commit `8131b57`).
+- **Native skill discovery:** **PASS (`AVAILABLE`)** — `design-critic` natively discovered `web-improvement-coach` via its runtime `<skills>` registry (12 skills exposed, identical to Configuration C) without explicit frontmatter `skills` association.
+- **Skill retrieval & application:** Accessed `.agents/skills/web-improvement-coach/SKILL.md` directly via `read_file` (alongside `tests/fixture/index.html` and `tests/fixture/style.css`; 3 `read_file` calls total) and returned `Status: COMPLETE` with three prioritized improvements (`high`/`low`, `high`/`low`, `medium`/`low`) plus a separate two-item confirmed HTML defects addendum, explicitly marked as a source-based assessment.
+- **Observed `design-critic` metrics (Configuration D):** `19,922` input / `12,684` cache-read / `NOT_AVAILABLE` cache-write / `9,935` output tokens across `3` model turns (`4` tool calls: `3` `read_file`, `1` `send_message`; observed elapsed time `74 s` transcript step-0-to-final-step-start, `77.45 s` DB end-to-end).
+
+### Summary of Complete 2×2 Experimental Matrix
+
+| Configuration | Explicit `skills` | `excludeDefaultComponents` | Native skill availability | `SKILL.md` accessed & applied | `design-critic` output |
+| --- | --- | --- | --- | --- | --- |
+| **A** (`6de350d`) | No | `true` | `NOT_AVAILABLE` | No | 5 ordinary Design Critic findings |
+| **B** (`db607ca`) | Yes | `true` | `NOT_AVAILABLE` | No | 5 ordinary Design Critic findings |
+| **C** (`8eb0cc7`) | Yes | `false` | `AVAILABLE` | Yes (`read_file`) | 3 prioritized improvements |
+| **D** (`8131b57`) | No | `false` | `AVAILABLE` | Yes (`read_file`) | 3 prioritized improvements (+ 2 separated defects) |
+
+- **Principal factorial observation:** Within these four single-run CLI `1.6.4` tests, `excludeDefaultComponents: false` controlled native `<skills>` exposure (A/B `NOT_AVAILABLE` vs. C/D `AVAILABLE`, adding `+2,812` to `+2,817` Turn 1 `input_tokens`), whereas explicit `skills` association showed no observable effect on discovery, `<skills>` content, or Turn 1 input size (`6,626` in C vs. `6,627` in D).
+- **Full research record:** See [skill-discovery-study.md](experiments/skill-discovery-study.md) for complete subagent and primary-agent quantitative tables, per-turn C-versus-D decomposition, active tool declaration audit, methodology, and reproduction instructions.
+
+### Remaining Uncertainties & Limitations
+
+- **Pending architectural decision:** Configuration D remains the current experimental repository configuration at `8131b57`, **not** an approved final V1.1 production architecture; selection awaits human review of [skill-discovery-study.md](experiments/skill-discovery-study.md).
+- **Single-run variability (`n = 1`):** No statistical replication was performed. Aggregate token and latency differences observed between Configurations C and D were driven primarily by Turn 2 stochastic generation length in Configuration D (`+3,540` subagent `output_tokens`) and a downstream Turn 4 parent cache miss, not by Turn 1 prompt differences.
+- **Tool enforcement unverified adversarially:** Although no write, edit, command, or delegation tools appeared in `design-critic`'s recovered tool declarations across A–D (and only `read_file` and `send_message` were called), four auxiliary runtime/MCP tools (`manage_task`, `call_mcp_tool`, `list_resources`, `read_resource`) appeared in active declarations under both `excludeDefaultComponents: true` and `false`, and runtime permission rejection was not adversarially tested.
+- **Additional scope boundaries:** Source-only analysis (no rendered visual evidence), no Verifier execution, `cache_write_tokens` unavailable (`NOT_AVAILABLE`), non-equivalence of token counters to billing/quota consumption, and untested parity across IDE vs. CLI or non-interactive (`print`) modes.
+
+
 
 
 
