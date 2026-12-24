@@ -293,6 +293,30 @@ Factual summary of Configurations A, B, and C for skill discovery inside `design
 - **Static validation result:** **PASS (static only)** — single-line frontmatter change and unchanged `tools` allowlist verified in `.agents/agents/design-critic.md`; prompt archived verbatim in `docs/prompts/012C-default-components.md`; no other operational configuration modified.
 - **Execution boundaries observed:** `0` agent invocations, `0` skill invocations, `0` additional tools or permission changes, `0` external dependencies, `0` global configuration changes, and `0` remote Git operations.
 
+---
+
+## LAB-012D — Skill Association Control
+
+Factual record of observed Configuration C runtime results and static setup of Configuration D (`012D-skill-association-control`) on branch `feat/v1.1` (from HEAD `8eb0cc7`).
+
+### Observed Runtime Results (Configuration C)
+
+- **Native skill discovery:** **PASS** — native skill discovery succeeded inside `design-critic` with `excludeDefaultComponents: false` and explicit `skills` association.
+- **Skill procedure access:** The worker reported accessing `SKILL.md` using `read_file`.
+- **Worker output:** Three prioritized improvements were produced using the skill procedure.
+- **Delegation & model inheritance:** Delegation succeeded with the inherited Neon High model.
+
+### Configuration D Control Setup (Static Only)
+
+- **Change applied:** Removed only the `skills` frontmatter field (`../skills/web-improvement-coach`) from `.agents/agents/design-critic.md`, preserving `excludeDefaultComponents: false`, the explicit `tools` allowlist (`read_file`, `send_message`), `commandExecutionPolicy: "off"`, and all Markdown instructions.
+- **Runtime status:** Configuration D (no explicit skill association, default components included) remains **untested**.
+
+### Static Validation & Boundaries
+
+- **Static validation result:** **PASS (static only)** — removal of `skills` field and preservation of `excludeDefaultComponents: false`, `tools`, `commandExecutionPolicy`, and instruction body verified in `.agents/agents/design-critic.md`; prompt archived verbatim in `docs/prompts/012D-skill-association-control.md`; no other operational configuration modified.
+- **Execution boundaries observed:** `0` agent invocations, `0` other configuration changes, `0` external dependencies, `0` global settings changes, and `0` remote Git operations.
+
+
 
 
 

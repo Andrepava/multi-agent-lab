@@ -7,8 +7,6 @@ excludeDefaultComponents: false
 tools:
   - read_file
   - send_message
-skills:
-  - ../skills/web-improvement-coach
 commandExecutionPolicy: "off"
 ---
 
