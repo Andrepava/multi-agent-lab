@@ -2,13 +2,26 @@
 
 A lightweight, reusable multi-agent laboratory developed as an educational exercise for the Boolean AI Web Developer course.
 
-> **Release Status:** V1.0 is locally verified (Antigravity IDE). V1.1 has completed integrated runtime validation in interactive Antigravity CLI (LAB-015), internal and independent static reviews (LAB-016 / LAB-016R), static lightweight distribution verification (LAB-017A), a bounded single-worker portability smoke test in an independent workspace on the same host (LAB-017B), and final local release closure (LAB-018). V1.1 is complete and published as [v1.1.0](https://github.com/Andrepava/multi-agent-lab/releases/tag/v1.1.0).
+> **Release Status:** [v1.1.0](https://github.com/Andrepava/multi-agent-lab/releases/tag/v1.1.0) is published following interactive CLI validation, static reviews, a bounded same-host portability smoke test, and local release closure. See [Validation](#validation) for evidence and scope.
 
 ## Project Overview
 
 Multi-Agent Lab demonstrates how a bounded orchestration protocol, specialized AI agents, and reusable skills can cooperate to analyze and improve web projects.
 
 The laboratory is implemented through Markdown instructions and YAML metadata rather than a custom orchestration engine.
+
+## Quick Start
+
+1. Open the repository as a workspace in a compatible Antigravity environment.
+2. In interactive Antigravity CLI, select the dedicated orchestrator:
+
+   ```sh
+   agy --agent lab-orchestrator
+   ```
+
+3. Request a bounded task, for example: `Use Bug Hunter to analyze the specified HTML and CSS files.`
+
+For installation into an existing project, follow [INSTALL.md](INSTALL.md). Substitute the local CLI executable name if necessary. See [Usage](#usage) for validated execution modes and limitations.
 
 ## Architecture
 
@@ -21,6 +34,19 @@ Multi-Agent Lab defines a dedicated persistent main orchestrator (`lab-orchestra
 | `design-critic` | Subagent | Visual design and usability assessment |
 | `verifier` | Subagent | Independent validation of findings |
 | `monitor` | Subagent | On-demand execution anomaly diagnosis |
+
+```mermaid
+flowchart TD
+    U[User] --> O[lab-orchestrator]
+    O --> B[bug-hunter]
+    O --> D[design-critic]
+    O --> V[verifier]
+    O --> M[monitor]
+    O -.-> MS[minimizer]
+    D -.-> WS[web-improvement-coach]
+```
+
+Solid arrows represent task initiation or delegation; dashed arrows represent the documented skill usage paths. The diagram describes the default V1.1 logical architecture, not a mandatory execution sequence or an exclusive skill-access policy. Components are activated selectively under the bounded orchestration protocol.
 
 Two reusable skills complement the agent system:
 
@@ -109,6 +135,18 @@ Multi-Agent Lab is **not** a security sandbox. Procedural compliance and observe
 ## Validation
 
 Historical V1.0 IDE validation and V1.1 interactive CLI validation were executed in different runtime environments and are **not** interchangeable validation baselines.
+
+| Validation scope | Environment | Evidence |
+| --- | --- | --- |
+| V1.0 functional scenarios and separate cold discovery | Antigravity IDE | LAB-007–009 |
+| V1.1 skill-discovery comparison | Antigravity CLI 1.6.4 | LAB-013 |
+| V1.1 integrated execution and independent evidence audit | Interactive Antigravity CLI | LAB-015A/B |
+| Static consistency and independent reviews | Documentation and configuration | LAB-016 / LAB-016R |
+| Static distribution verification | Lightweight package | LAB-017A |
+| Single-worker portability smoke test | Independent workspace, same host | LAB-017B |
+| Local release closure | Local release candidate | LAB-018 |
+
+The table summarizes the documented evidence; it does not extend the validation scope described below.
 
 ### Historical V1.0 Validation (Antigravity IDE)
 
